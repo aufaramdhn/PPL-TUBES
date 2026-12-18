@@ -36,7 +36,7 @@
                         @switch($block->type)
                             @case('text')
                                 <div class="mb-4">
-                                    {!! $block->content !!}
+                                    {!! $block->safe_content !!}
                                 </div>
                             @break
 

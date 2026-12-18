@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ArticleContentSanitizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,6 +16,23 @@ class ArticleBlock extends Model
     public function article()
     {
         return $this->belongsTo(Article::class);
+    }
+
+    /**
+     * MR-COR-03: sanitasi konten sebelum disimpan (semua jalur: user, admin, seeder).
+     */
+    public function setContentAttribute(?string $value): void
+    {
+        $this->attributes['content'] = ArticleContentSanitizer::clean($value);
+    }
+
+    /**
+     * MR-COR-03: konten yang aman untuk dirender dengan {!! !!}. Disanitasi ulang saat
+     * render agar data lama yang tersimpan sebelum patch tetap aman.
+     */
+    public function getSafeContentAttribute(): ?string
+    {
+        return ArticleContentSanitizer::clean($this->attributes['content'] ?? null);
     }
 
     public function getMediaUrlAttribute()
