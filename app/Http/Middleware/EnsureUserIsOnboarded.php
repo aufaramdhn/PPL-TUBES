@@ -4,8 +4,8 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsOnboarded
 {
@@ -13,12 +13,12 @@ class EnsureUserIsOnboarded
     {
         $user = Auth::user();
 
-        if (!$user) {
+        if (! $user) {
             return redirect()->route('login');
         }
 
-        if (!$user->is_onboarded) {
-            if (!$request->routeIs('onboarding.*') && !$request->routeIs('logout')) {
+        if (! $user->is_onboarded) {
+            if (! $request->routeIs('onboarding.*') && ! $request->routeIs('logout')) {
                 return redirect()->route('onboarding.index');
             }
         }
