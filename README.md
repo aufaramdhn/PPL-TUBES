@@ -183,6 +183,17 @@ Akses website di: http://127.0.0.1:8000
 
 ---
 
+## 🔧 Tim Pemeliharaan (PPL 2026)
+|NPM      | Nama                  | Role                         |
+|---------|-----------------------|------------------------------|
+|233040028| Aufa Ramadhan         | Lead / SCM & Arsitektur      |
+|233040013| Alfi Mifta Nurhakim   | Maintainer Corrective        |
+|233040068| Aditya Eka Heriyawan  | Maintainer Adaptive          |
+|233040088| Ariel Wijaya Kusuma   | Maintainer Perfective        |
+|233040073| Rafi Asmaul Rizal     | QA & Dokumentasi Pengujian   |
+
+---
+
 ## 📌 Catatan Pengembangan
 - Proyek ini dikembangkan secara tim dengan pembagian tugas yang jelas
 - Menggunakan Git & GitHub untuk version control
