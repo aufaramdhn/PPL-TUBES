@@ -27,7 +27,7 @@
                 @foreach ($article->blocks as $block)
                     @if ($block->type === 'text')
                         <div class="mb-4">
-                            {!! $block->content !!}
+                            {!! $block->safe_content !!}
                         </div>
                     @elseif ($block->type === 'image' && $block->media_path)
                         <figure class="my-8">
