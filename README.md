@@ -4,10 +4,10 @@
   <p><strong>Portal Berita Digital: Terkini, Cepat, & Terpercaya</strong></p>
 
   <p>
-    <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel" alt="Laravel"></a>
-    <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-3.x-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind"></a>
+    <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?style=for-the-badge&logo=laravel" alt="Laravel"></a>
+    <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind"></a>
     <a href="https://alpinejs.dev"><img src="https://img.shields.io/badge/Alpine.js-3.x-8BC0D0?style=for-the-badge&logo=alpine.js" alt="Alpine"></a>
-    <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php" alt="PHP"></a>
+    <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.4+-777BB4?style=for-the-badge&logo=php" alt="PHP"></a>
   </p>
 
   <p>
@@ -55,11 +55,11 @@ Project ini dikembangkan sebagai **Tugas Besar Praktikum Pemrograman Web 2025** 
 
 | Komponen | Teknologi | Deskripsi |
 | :--- | :--- | :--- |
-| **Backend** | Laravel 12 | Framework utama untuk routing, logic, dan keamanan. |
-| **Frontend** | Blade & Tailwind CSS | Templating engine dengan styling utility-first. |
-| **Interactivity** | Alpine.js | Micro-framework untuk interaksi UI (Dropdown, Modal). |
+| **Backend** | Laravel 13 (PHP 8.4+) | Framework utama untuk routing, logic, dan keamanan. |
+| **Frontend** | Blade & Tailwind CSS 4 | Templating engine dengan styling utility-first. |
+| **Interactivity** | Alpine.js 3 & Quill 2 | Interaksi UI (Dropdown, Modal) dan rich text editor. |
 | **Database** | MySQL / SQLite | Penyimpanan data relasional. |
-| **Asset Build** | Vite | Build tool untuk kompilasi aset frontend yang cepat. |
+| **Asset Build** | Vite 7 | Build tool untuk kompilasi aset frontend yang cepat. |
 
 ---
 
@@ -143,8 +143,8 @@ php artisan vendor:publish --tag=resend-config
 YOUTUBE DATA API
 ```env
 YOUTUBE_API_KEY=isi_api_key_youtube_kamu
-YOUTUBE_CHANNEL_ID_MALAKA=UCxxxxxx  <-- Isi ID Channel Malaka Project
-YOUTUBE_CHANNEL_ID_NARASI=UCxxxxxx  <-- Isi ID Channel Narasi
+YOUTUBE_CHANNEL_MALAKA=UCxxxxxx
+YOUTUBE_CHANNEL_NARASI=UCxxxxxx
 ```
 
 ### 4. Setup Database & Key
