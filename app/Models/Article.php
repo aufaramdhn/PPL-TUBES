@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Article extends Model
 {
@@ -22,7 +24,7 @@ class Article extends Model
         'status',
         'thumbnail',
         'published_at',
-        'views'
+        'views',
     ];
 
     public function author()
@@ -50,6 +52,22 @@ class Article extends Model
         return $this->hasMany(ArticleBlock::class)->orderBy('position');
     }
 
+    /**
+     * Get all bookmark records for this article.
+     */
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    /**
+     * Get users who bookmarked this article.
+     */
+    public function bookmarkedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'bookmarks')->withTimestamps();
+    }
+
     public function scopePublished($query)
     {
         return $query->where('status', 'published');
@@ -59,7 +77,7 @@ class Article extends Model
     {
         $query->when($filters['search'] ?? false, function ($query, $search) {
             return $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', '%' . $search . '%');
+                $q->where('title', 'like', '%'.$search.'%');
             });
         });
 
@@ -110,7 +128,7 @@ class Article extends Model
         }
 
         if (Storage::disk('public')->exists($this->thumbnail)) {
-            return asset('storage/' . $this->thumbnail);
+            return asset('storage/'.$this->thumbnail);
         }
 
         return 'https://via.placeholder.com/400x200?text=Image+Not+Found';
