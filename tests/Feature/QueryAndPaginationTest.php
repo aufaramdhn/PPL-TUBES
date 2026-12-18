@@ -2,6 +2,7 @@
 
 use App\Models\Article;
 use App\Models\Category;
+use App\Models\Comment;
 use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -113,4 +114,182 @@ test('admin dashboard eager loads blocks for popular articles without N+1 querie
     );
 
     expect($blockQueries)->toHaveCount(1);
+});
+
+test('admin article index eager loads blocks and tags without unused full table query', function () {
+    $admin = User::factory()->admin()->create(['is_onboarded' => true]);
+    $category = Category::create(['name' => 'Teknologi', 'slug' => 'teknologi']);
+    $tag = Tag::create(['name' => 'Laravel', 'slug' => 'laravel']);
+
+    for ($i = 1; $i <= 3; $i++) {
+        $article = Article::forceCreate([
+            'user_id' => $admin->id,
+            'category_id' => $category->id,
+            'title' => "Artikel Admin {$i}",
+            'slug' => "artikel-admin-{$i}",
+            'status' => 'published',
+            'views' => 0,
+            'published_at' => now(),
+        ]);
+
+        $article->blocks()->create([
+            'type' => 'text',
+            'content' => "Isi artikel admin {$i}",
+            'position' => 1,
+        ]);
+        $article->tags()->attach($tag->id);
+    }
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $response = $this->actingAs($admin)->get(route('admin.artikel.index', [
+        'status' => 'published',
+        'search' => 'Artikel',
+    ]));
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    $response->assertOk()
+        ->assertViewMissing('articles_blocks')
+        ->assertViewHas('articles', fn ($p) => $p->total() === 3
+            && str_contains($p->url(2), 'status=published')
+            && str_contains($p->url(2), 'search=Artikel'));
+
+    $blockQueries = collect($queries)->filter(
+        fn ($q) => str_contains($q['query'], 'article_blocks')
+    );
+    $tagPivotQueries = collect($queries)->filter(
+        fn ($q) => str_contains($q['query'], 'article_tag')
+    );
+
+    expect($blockQueries)->toHaveCount(1)
+        ->and($tagPivotQueries)->toHaveCount(1);
+});
+
+test('user article index eager loads blocks and tags without unused full table query', function () {
+    $editor = User::factory()->create(['role' => 'editor', 'is_onboarded' => true]);
+    $otherEditor = User::factory()->create(['role' => 'editor', 'is_onboarded' => true]);
+    $category = Category::create(['name' => 'Opini', 'slug' => 'opini']);
+    $tag = Tag::create(['name' => 'Analisis', 'slug' => 'analisis']);
+
+    for ($i = 1; $i <= 3; $i++) {
+        $article = Article::forceCreate([
+            'user_id' => $editor->id,
+            'category_id' => $category->id,
+            'title' => "Artikel Penulis {$i}",
+            'slug' => "artikel-penulis-{$i}",
+            'status' => 'published',
+            'views' => 0,
+            'published_at' => now(),
+        ]);
+
+        $article->blocks()->create([
+            'type' => 'text',
+            'content' => "Isi artikel penulis {$i}",
+            'position' => 1,
+        ]);
+        $article->tags()->attach($tag->id);
+    }
+
+    Article::forceCreate([
+        'user_id' => $otherEditor->id,
+        'category_id' => $category->id,
+        'title' => 'Artikel Orang Lain',
+        'slug' => 'artikel-orang-lain',
+        'status' => 'published',
+        'views' => 0,
+        'published_at' => now(),
+    ]);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $response = $this->actingAs($editor)->get(route('profile.artikel.index', [
+        'status' => 'published',
+    ]));
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    $response->assertOk()
+        ->assertViewMissing('articles_blocks')
+        ->assertViewHas('articles', fn ($p) => $p->total() === 3
+            && str_contains($p->url(2), 'status=published'));
+
+    $blockQueries = collect($queries)->filter(
+        fn ($q) => str_contains($q['query'], 'article_blocks')
+    );
+    $tagPivotQueries = collect($queries)->filter(
+        fn ($q) => str_contains($q['query'], 'article_tag')
+    );
+
+    expect($blockQueries)->toHaveCount(1)
+        ->and($tagPivotQueries)->toHaveCount(1);
+});
+
+test('admin and user article show load relations without redundant article lookup or comment N+1', function () {
+    $admin = User::factory()->admin()->create(['is_onboarded' => true]);
+    $editor = User::factory()->create(['role' => 'editor', 'is_onboarded' => true]);
+    $commenterA = User::factory()->create(['is_onboarded' => true]);
+    $commenterB = User::factory()->create(['is_onboarded' => true]);
+    $category = Category::create(['name' => 'Budaya', 'slug' => 'budaya']);
+
+    $article = Article::forceCreate([
+        'user_id' => $editor->id,
+        'category_id' => $category->id,
+        'title' => 'Artikel Detail Optimasi',
+        'slug' => 'artikel-detail-optimasi',
+        'status' => 'published',
+        'views' => 0,
+        'published_at' => now(),
+    ]);
+
+    $article->blocks()->create([
+        'type' => 'text',
+        'content' => 'Konten blok detail',
+        'position' => 1,
+    ]);
+
+    Comment::create([
+        'article_id' => $article->id,
+        'user_id' => $commenterA->id,
+        'content' => 'Komentar pertama',
+        'status' => 'approved',
+    ]);
+    Comment::create([
+        'article_id' => $article->id,
+        'user_id' => $commenterB->id,
+        'content' => 'Komentar kedua',
+        'status' => 'approved',
+    ]);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $adminResponse = $this->actingAs($admin)->get(route('admin.artikel.show', $article->slug));
+    $adminQueries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    $adminResponse->assertOk()
+        ->assertViewHas('article', fn ($a) => $a->relationLoaded('comments')
+            && $a->comments->count() === 2
+            && $a->comments->every(fn ($c) => $c->relationLoaded('user')));
+
+    $adminArticleSelects = collect($adminQueries)->filter(
+        fn ($q) => (bool) preg_match('/^select\s+(?:(?!\bfrom\b).)*\bfrom\s+[`"]?articles[`"]?\b/i', $q['query'])
+    );
+    expect($adminArticleSelects)->toHaveCount(1);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    $userResponse = $this->actingAs($editor)->get(route('profile.artikel.show', $article->slug));
+    $userQueries = DB::getQueryLog();
+    DB::disableQueryLog();
+
+    $userResponse->assertOk()
+        ->assertViewHas('article', fn ($a) => $a->relationLoaded('comments')
+            && $a->comments->count() === 2
+            && $a->comments->every(fn ($c) => $c->relationLoaded('user')));
+
+    $userArticleSelects = collect($userQueries)->filter(
+        fn ($q) => (bool) preg_match('/^select\s+(?:(?!\bfrom\b).)*\bfrom\s+[`"]?articles[`"]?\b/i', $q['query'])
+    );
+    expect($userArticleSelects)->toHaveCount(1);
 });

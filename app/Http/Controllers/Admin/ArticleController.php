@@ -18,7 +18,7 @@ class ArticleController extends Controller
     {
         $status = request('status', 'all');
 
-        $query = Article::with(['category', 'author'])->latest();
+        $query = Article::with(['category', 'author', 'blocks', 'tags'])->latest();
 
         if ($status !== 'all') {
             $query->where('status', $status);
@@ -31,18 +31,15 @@ class ArticleController extends Controller
 
         $tags = Tag::all();
 
-        $articles_blocks = Article::with('blocks')->get();
-
         $categories = Category::all();
 
-        return view('admin.artikel.index', compact('articles', 'status', 'tags', 'articles_blocks', 'categories'));
+        return view('admin.artikel.index', compact('articles', 'status', 'tags', 'categories'));
     }
 
     public function show(Article $article)
     {
-        $article->load(['category', 'author', 'blocks', 'tags', 'comments'])
-            ->where('id', $article->id)
-            ->firstOrFail();
+        $article->load(['category', 'author', 'blocks', 'tags', 'comments.user']);
+
         return view('admin.artikel.detail-artikel', compact('article'));
     }
 
