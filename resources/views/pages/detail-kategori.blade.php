@@ -5,7 +5,9 @@
 
         <h2 class="text-lg font-bold mb-4">{{ $category->name }}</h2>
 
-        @if ($heroArticle)
+        @if ($articles->isEmpty())
+            <p class="text-gray-500 mb-6">Belum ada artikel.</p>
+        @elseif ($heroArticle)
             <a href="{{ route('articles.show', $heroArticle->slug) }}">
                 <img src="{{ $heroArticle->thumbnail_url }}"
                     class="w-full h-[200px] md:h-[500px] object-cover mb-4 rounded hover:opacity-90 transition">
@@ -28,8 +30,6 @@
                     <p class="text-sm text-gray-500 mb-2">Tidak ada ringkasan.</p>
                 @endif
             </div>
-        @else
-            <p class="text-gray-500 mb-6">Belum ada artikel.</p>
         @endif
 
         @if ($gridArticles->count() > 0)
@@ -93,6 +93,12 @@
                 </div>
             @endforeach
         </div>
+
+        @if ($articles->hasPages())
+            <div class="mt-8 border-t border-gray-200 pt-4">
+                <x-pagination :paginator="$articles" />
+            </div>
+        @endif
 
     </div>
 </x-layout-user>
