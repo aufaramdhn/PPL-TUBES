@@ -44,7 +44,7 @@
             <div class="grid grid-cols-2 gap-3">
 
                 <label class="cursor-pointer relative">
-                    <input type="radio" name="role" value="viewer" class="peer sr-only" checked>
+                    <input type="radio" name="role" value="user" class="peer sr-only" checked>
                     <div
                         class="p-3 rounded-xl border border-gray-400 peer-checked:border-gray-800 peer-checked:bg-gray-100 hover:bg-gray-50 transition text-center h-full flex flex-col items-center justify-center gap-1">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600 peer-checked:text-black"

@@ -41,17 +41,27 @@ class ProfileController extends Controller
     {
         $user = Auth::user();
 
+        // Field role tetap dipertahankan karena admin tidak memiliki fitur edit user:
+        // user non-admin hanya boleh beralih antara user <-> editor, role admin tidak
+        // bisa diminta lewat form profil, dan admin tidak bisa mengubah role-nya sendiri.
+        $allowedRoles = $user->isAdmin() ? [User::ROLE_ADMIN] : User::SELF_ASSIGNABLE_ROLES;
+
         $request->validate([
             'name'  => 'required|string|max:255',
             'email' => ['required', 'email', Rule::unique('users')->ignore($user->id)],
-            'role'  => 'sometimes|in:admin,editor,user',
+            'role'  => ['sometimes', 'nullable', Rule::in($allowedRoles)],
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'password' => 'nullable|min:8|confirmed',
+        ], [
+            'role.in' => 'Role yang dipilih tidak diizinkan.',
         ]);
 
         $user->name = $request->name;
         $user->email = $request->email;
-        $user->role = $request->role ?? $user->role;
+
+        if ($request->filled('role')) {
+            $user->role = $request->role;
+        }
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
