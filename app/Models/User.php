@@ -12,6 +12,13 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_EDITOR = 'editor';
+    public const ROLE_USER = 'user';
+
+    /** Role yang boleh dipilih sendiri oleh user non-admin (onboarding & profil). */
+    public const SELF_ASSIGNABLE_ROLES = [self::ROLE_USER, self::ROLE_EDITOR];
+
     protected $fillable = [
         'name',
         'email',
@@ -38,7 +45,12 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function isAdmin()
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function canManageArticles(): bool
+    {
+        return in_array($this->role, [self::ROLE_EDITOR, self::ROLE_ADMIN], true);
     }
 
     public function scopeFilter($query, array $filters)

@@ -136,8 +136,8 @@ Route::middleware(['auth'])->group(function () {
 
             Route::post('/profile/resend-verification', [ProfileController::class, 'resendVerificationProfile'])->middleware(['throttle:6,1'])->name('user.verification.send');
 
-            // Manajemen Artikel User (Penulis)
-            Route::prefix('profile/artikel')->name('profile.artikel.')->group(function () {
+            // Manajemen Artikel User (Penulis) - hanya role editor/admin
+            Route::middleware(['editor'])->prefix('profile/artikel')->name('profile.artikel.')->group(function () {
                 Route::get('/', [UserArticleController::class, 'index'])->name('index');
                 Route::get('/tambah', [UserArticleController::class, 'create'])->name('create');
                 Route::post('/tambah', [UserArticleController::class, 'store'])->name('store');

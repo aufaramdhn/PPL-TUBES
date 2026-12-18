@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'banned' => \App\Http\Middleware\CheckBanned::class,
             'admin'  => \App\Http\Middleware\IsAdmin::class,
+            'editor' => \App\Http\Middleware\IsEditor::class,
             'onboarded' => \App\Http\Middleware\EnsureUserIsOnboarded::class,
         ]);
     })
