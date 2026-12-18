@@ -158,7 +158,6 @@ class ArticleController extends Controller
 
             $article->update([
                 'category_id'  => $request->category_id,
-                'user_id'      => Auth::id(),
                 'title'        => $request->title,
                 'slug'         => $newSlug != $article->slug ? $newSlug . '-' . Str::random(5) : $article->slug,
                 'thumbnail'    => $thumbnailPath,

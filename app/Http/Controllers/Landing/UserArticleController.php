@@ -42,10 +42,18 @@ class UserArticleController extends Controller
 
     public function show(Article $article)
     {
+        $this->authorizeOwnership($article);
+
         $article->load(['category', 'author', 'blocks', 'tags', 'comments'])
             ->where('id', $article->id)
             ->firstOrFail();
-        return view('pages.detail-artikel', compact('article'));
+
+        // Pratinjau milik penulis: view detail-artikel membutuhkan variabel ini,
+        // tetapi rekomendasi/artikel terkait tidak relevan untuk pratinjau.
+        $recommendations = collect();
+        $related_articles = collect();
+
+        return view('pages.detail-artikel', compact('article', 'recommendations', 'related_articles'));
     }
 
     public function create()
@@ -114,6 +122,8 @@ class UserArticleController extends Controller
 
     public function edit(Article $article)
     {
+        $this->authorizeOwnership($article);
+
         $categories = Category::all();
         $tags = Tag::all();
         return view('pages.profile.artikel._artikel-edit', compact('article', 'categories', 'tags'));
@@ -121,6 +131,8 @@ class UserArticleController extends Controller
 
     public function update(Request $request, Article $article)
     {
+        $this->authorizeOwnership($article);
+
         $request->validate([
             'title'                 => 'required|string|max:255',
             'category_id'           => 'required|exists:categories,id',
@@ -159,7 +171,6 @@ class UserArticleController extends Controller
 
             $article->update([
                 'category_id'  => $request->category_id,
-                'user_id'      => Auth::id(),
                 'title'        => $request->title,
                 'slug'         => $newSlug != $article->slug ? $newSlug . '-' . Str::random(5) : $article->slug,
                 'thumbnail'    => $thumbnailPath,
@@ -198,6 +209,8 @@ class UserArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        $this->authorizeOwnership($article);
+
         if ($article->thumbnail && Storage::disk('public')->exists($article->thumbnail)) {
             Storage::disk('public')->delete($article->thumbnail);
         }
@@ -217,8 +230,11 @@ class UserArticleController extends Controller
 
     public function archive(Article $article)
     {
+        $this->authorizeOwnership($article);
+
         $article->update([
-            'status' => 'archived'
+            'status' => 'archived',
+            'published_at' => null,
         ]);
 
         return back()->with('success', 'Artikel berhasil diarsipkan.');
@@ -226,11 +242,25 @@ class UserArticleController extends Controller
 
     public function restore(Article $article)
     {
+        $this->authorizeOwnership($article);
+
         $article->update([
             'status' => 'published',
             'published_at' => now(),
         ]);
 
         return back()->with('success', 'Artikel kembali dipublish.');
+    }
+
+    /**
+     * Cegah IDOR: artikel di area profil hanya boleh diakses oleh penulisnya sendiri.
+     */
+    private function authorizeOwnership(Article $article): void
+    {
+        abort_unless(
+            (int) $article->user_id === (int) Auth::id(),
+            403,
+            'Akses Ditolak. Anda bukan penulis artikel ini.'
+        );
     }
 }
