@@ -103,6 +103,8 @@ class HomeController extends Controller
 
     public function show(Article $article)
     {
+        abort_if($article->status !== 'published', 404);
+
         $article->increment('views');
 
         $recommendations = Article::where('id', '!=', $article->id)

@@ -42,9 +42,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/baca/{article:slug}', [HomeController::class, 'show'])->name('articles.show');
 Route::get('/terbaru', [DetailKategoriController::class, 'terbaru'])->name('articles.latest');
 Route::get('/kategori/{category:slug}', [DetailKategoriController::class, 'show'])->name('categories.show');
-Route::get('/detail-artikel', [DetailArtikelController::class, 'index'])->name('detail-artikel');
 Route::get('/pencarian', [HomeController::class, 'search'])->name('home.search');
 Route::get('/watch/{videoId}', [VideoController::class, 'show'])->name('video.show');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
 /*
 |--------------------------------------------------------------------------
@@ -60,7 +60,6 @@ Route::middleware('guest')->group(function () {
 
     // Google Auth
     Route::get('/auth/google/redirect', [GoogleController::class, 'redirect'])->name('google.redirect');
-    Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
     // Password Reset
     Route::get('/forgot-password', [PasswordResetController::class, 'create'])->name('password.request');
@@ -131,7 +130,6 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/profile/security', [ProfileController::class, 'securityIndex'])->name('profile.security.index');
             Route::post('/profile/security/change-password', [ProfileController::class, 'changePassword'])->name('profile.security.change-password');
             Route::get('/profile/link-social-media', [ProfileController::class, 'socialMediaIndex'])->name('profile.social-media.index');
-            Route::post('/profile/link-social-media/update', [ProfileController::class, 'updateSocialMedia'])->name('profile.social-media.update');
             Route::delete('/profile/avatar/delete', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.delete');
 
             Route::post('/profile/resend-verification', [ProfileController::class, 'resendVerificationProfile'])->middleware(['throttle:6,1'])->name('user.verification.send');
