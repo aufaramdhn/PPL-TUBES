@@ -1,0 +1,31 @@
+branch: adapt/MR-ADP-02-youtube-resilience-and-oauth-log
+commit: a079397
+suite:  tests/Feature/YoutubeResilienceAndOAuthLogTest.php (+ full suite)
+date:   2026-12-19
+
+--- MR-ADP-02 SPECIFIC TESTS ---
+
+   PASS  Tests\Feature\YoutubeResilienceAndOAuthLogTest
+  v MR-ADP-02-A: YoutubeService dapat di-resolve dari service container                   0.90s
+  v MR-ADP-02-B: getMixedChannelFeed mengembalikan array kosong saat API key tidak dikonfigurasi  0.97s
+  v MR-ADP-02-C: getMixedChannelFeed mengembalikan array kosong saat YouTube API mengembalikan error 500  0.58s
+  v MR-ADP-02-D: getMixedChannelFeed tidak menyimpan cache saat semua request API gagal   0.07s
+  v MR-ADP-02-E: getVideoDetails mengembalikan null saat API key tidak dikonfigurasi       0.08s
+  v MR-ADP-02-F: getVideoDetails mengembalikan null saat terjadi exception HTTP (timeout simulasi)  0.18s
+  v MR-ADP-02-G: GoogleController callback tidak menampilkan pesan exception mentah saat OAuth gagal  0.81s
+
+Tests:    7 passed (16 assertions)
+Duration: 4.08s
+
+--- FULL SUITE (regresi) ---
+
+   PASS  Tests\Unit\ExampleTest
+  v that true is true                                                                      0.02s
+   PASS  Tests\Feature\ExampleTest
+  v the application returns a successful response                                          4.09s
+   PASS  Tests\Feature\YoutubeResilienceAndOAuthLogTest
+  v MR-ADP-02-A ... G (7 tests)
+
+Tests:    9 passed (18 assertions)
+Duration: 5.93s
+
