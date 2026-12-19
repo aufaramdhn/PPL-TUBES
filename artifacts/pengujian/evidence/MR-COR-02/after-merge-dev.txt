@@ -1,0 +1,16 @@
+
+   PASS  Tests\Feature\ArticleOwnershipTest
+  ✓ editor cannot view other authors article in profile area                                                     0.46s  
+  ✓ editor cannot open edit form of other authors article                                                        0.03s  
+  ✓ editor cannot update other authors article                                                                   0.05s  
+  ✓ editor cannot delete other authors article                                                                   0.05s  
+  ✓ editor cannot archive other authors article                                                                  0.03s  
+  ✓ editor cannot restore other authors article                                                                  0.03s  
+  ✓ owner can view edit and update own article                                                                   0.12s  
+  ✓ owner archive clears published at like admin                                                                 0.04s  
+  ✓ owner can restore and delete own article                                                                     0.03s  
+  ✓ admin update preserves original author                                                                       0.04s  
+
+  Tests:    10 passed (28 assertions)
+  Duration: 1.20s
+
