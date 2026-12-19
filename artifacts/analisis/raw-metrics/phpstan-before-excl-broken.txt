@@ -1,0 +1,148 @@
+Note: Using configuration file C:\Users\mp2kj\Projects\PPLTUBES\.tools\larastan-audit\phpstan.neon.
+ ------ --------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Admin\ArticleController.php                                           
+ ------ --------------------------------------------------------------------------------------- 
+  21     Relation 'author' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  21     Relation 'category' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  34     Relation 'blocks' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  43     Relation 'author' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  43     Relation 'blocks' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  43     Relation 'category' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  43     Relation 'comments' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  43     Relation 'tags' is not found in App\Models\Article model.                              
+         🪪  larastan.relationExistence                                                         
+  204    Access to an undefined property App\Models\Article::$blocks.                           
+         🪪  property.notFound                                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-undefined-property  
+ ------ --------------------------------------------------------------------------------------- 
+
+ ------ --------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Admin\CommentController.php                                           
+ ------ --------------------------------------------------------------------------------------- 
+  37     Access to an undefined property App\Models\Comment::$user.                             
+         🪪  property.notFound                                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-undefined-property  
+ ------ --------------------------------------------------------------------------------------- 
+
+ ------ --------------------------------------------------------------- 
+  Line   Http\Controllers\Admin\DashboardController.php                 
+ ------ --------------------------------------------------------------- 
+  15     Relation 'category' is not found in App\Models\Article model.  
+         🪪  larastan.relationExistence                                 
+ ------ --------------------------------------------------------------- 
+
+ ------ -------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Auth\GoogleController.php                                      
+ ------ -------------------------------------------------------------------------------- 
+  32     Call to an undefined method Laravel\Socialite\Contracts\Provider::stateless().  
+         🪪  method.notFound                                                             
+ ------ -------------------------------------------------------------------------------- 
+
+ ------ --------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\DetailArtikelController.php                                   
+ ------ --------------------------------------------------------------------------------------- 
+  44     Access to an undefined property App\Models\Comment::$user.                             
+         🪪  property.notFound                                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-undefined-property  
+ ------ --------------------------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\HomeController.php                                                               
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  17     Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+  22     Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+  29     Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+  36     Relation 'articles' is not found in App\Models\Category model.                                            
+         🪪  larastan.relationExistence                                                                            
+  36     Relation 'articles' is not found in App\Models\Category model.                                            
+         🪪  larastan.relationExistence                                                                            
+  37     Call to an undefined method Illuminate\Database\Eloquent\Builder<App\Models\Category>::published().       
+         🪪  method.notFound                                                                                       
+  40     Call to an undefined method Illuminate\Database\Eloquent\Relations\Relation<*, *, *>::published().        
+         🪪  method.notFound                                                                                       
+  48     Relation 'articles' is not found in App\Models\Category model.                                            
+         🪪  larastan.relationExistence                                                                            
+  48     Relation 'articles' is not found in App\Models\Category model.                                            
+         🪪  larastan.relationExistence                                                                            
+  49     Call to an undefined method Illuminate\Database\Eloquent\Builder<App\Models\Category>::published().       
+         🪪  method.notFound                                                                                       
+  52     Call to an undefined method Illuminate\Database\Eloquent\Relations\Relation<*, *, *>::published().        
+         🪪  method.notFound                                                                                       
+  60     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  62     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  63     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  129    Relation 'user' is not found in App\Models\Comment model.                                                 
+         🪪  larastan.relationExistence                                                                            
+  151    Relation 'author' is not found in App\Models\Article model.                                               
+         🪪  larastan.relationExistence                                                                            
+  151    Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+  153    Relation 'blocks' is not found in App\Models\Article model.                                               
+         🪪  larastan.relationExistence                                                                            
+  153    Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+  153    Relation 'tags' is not found in App\Models\Article model.                                                 
+         🪪  larastan.relationExistence                                                                            
+  173    Method App\Http\Controllers\Landing\HomeController::getArticlesByCategory() is unused.                    
+         🪪  method.unused                                                                                         
+  175    Relation 'category' is not found in App\Models\Article model.                                             
+         🪪  larastan.relationExistence                                                                            
+ ------ ---------------------------------------------------------------------------------------------------------- 
+
+ ------ --------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\UserArticleController.php                                     
+ ------ --------------------------------------------------------------------------------------- 
+  21     Relation 'author' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  21     Relation 'category' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  36     Relation 'blocks' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  45     Relation 'author' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  45     Relation 'blocks' is not found in App\Models\Article model.                            
+         🪪  larastan.relationExistence                                                         
+  45     Relation 'category' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  45     Relation 'comments' is not found in App\Models\Article model.                          
+         🪪  larastan.relationExistence                                                         
+  45     Relation 'tags' is not found in App\Models\Article model.                              
+         🪪  larastan.relationExistence                                                         
+  205    Access to an undefined property App\Models\Article::$blocks.                           
+         🪪  property.notFound                                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-undefined-property  
+ ------ --------------------------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\VideoController.php                                                              
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  14     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  32     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  33     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+ ------ ---------------------------------------------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------- 
+  Line   Providers\AppServiceProvider.php                                
+ ------ ---------------------------------------------------------------- 
+  29     Relation 'articles' is not found in App\Models\Category model.  
+         🪪  larastan.relationExistence                                  
+ ------ ---------------------------------------------------------------- 
+
+ [ERROR] Found 48 errors                                                                                               
+

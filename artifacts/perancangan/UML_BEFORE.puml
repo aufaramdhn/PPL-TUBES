@@ -1,0 +1,130 @@
+@startuml UML_BEFORE
+title UML Class Diagram (Before Refactoring) - FocusToday Baseline
+skinparam classAttributeIconSize 0
+
+package "App\\Models" {
+  class User {
+    +id : int
+    +name : string
+    +email : string
+    +role : string
+    +is_banned : bool
+    +is_onboarded : bool
+    +isAdmin()
+    +scopeFilter(query, filters)
+    +getAvatarUrlAttribute()
+  }
+
+  class Article {
+    +id : int
+    +user_id : int
+    +category_id : int
+    +title : string
+    +slug : string
+    +status : string
+    +views : int
+    +author()
+    +category()
+    +tags()
+    +comments()
+    +blocks()
+    +scopePublished(query)
+    +scopeFilter(query, filters)
+    +getThumbnailUrlAttribute()
+  }
+
+  class ArticleBlock {
+    +id : int
+    +article_id : int
+    +type : string
+    +content : text
+    +media_path : string
+    +position : int
+    +article()
+    +getMediaUrlAttribute()
+  }
+
+  class Category {
+    +id : int
+    +name : string
+    +slug : string
+    +articles()
+    +scopeFilter(query, filters)
+  }
+
+  class Tag {
+    +id : int
+    +name : string
+    +slug : string
+    +articles()
+    +scopeFilter(query, filters)
+  }
+
+  class Comment {
+    +id : int
+    +article_id : int
+    +user_id : int
+    +content : text
+    +status : string
+    +article()
+    +user()
+  }
+}
+
+package "App\\Http\\Controllers (Fat & Duplicated Controllers)" {
+  class "Admin\\ArticleController" as AdminArticleController {
+    +index(Request)
+    +show(Article)
+    +create()
+    +store(Request)
+    +edit(Article)
+    +update(Request, Article)
+    +destroy(Article)
+    +archive(Article)
+    +restore(Article)
+  }
+
+  class "Landing\\UserArticleController" as UserArticleController {
+    +index(Request)
+    +show(Article)
+    +create()
+    +store(Request)
+    +edit(Article)
+    +update(Request, Article)
+    +destroy(Article)
+    +archive(Article)
+    +restore(Article)
+  }
+
+  class "Admin\\CommentController" as AdminCommentController {
+    +store(Request, Comment)
+    +update(Request, Comment)
+    +destroy(Comment)
+  }
+
+  class "Landing\\DetailArtikelController" as DetailArtikelController {
+    +store(Request, Comment)
+    +update(Request, Comment)
+    +destroy(Comment)
+  }
+
+  class "Landing\\DetailKategoriController" as DetailKategoriController {
+    +show(Category)
+    +terbaru()
+    -sendToView(category, articles)
+  }
+}
+
+User "1" --> "*" Article : writes
+User "1" --> "*" Comment : posts
+Category "1" --> "*" Article : contains
+Article "1" --> "*" ArticleBlock : blocks
+Article "1" --> "*" Comment : comments
+Article "*" -- "*" Tag : article_tag
+
+AdminArticleController ..> Article : duplicates CRUD
+UserArticleController ..> Article : duplicates CRUD
+AdminCommentController ..> Comment : duplicates CRUD
+DetailArtikelController ..> Comment : duplicates CRUD
+DetailKategoriController ..> Article : unbounded get()
+@enduml

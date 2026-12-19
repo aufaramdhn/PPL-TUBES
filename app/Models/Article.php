@@ -2,15 +2,21 @@
 
 namespace App\Models;
 
+use App\Traits\Filterable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
+/**
+ * Model artikel berita beserta relasi penulis, kategori, blok konten, tag, dan komentar.
+ */
 class Article extends Model
 {
-    use HasFactory;
+    use Filterable, HasFactory;
 
     protected $casts = [
         'published_at' => 'datetime',
@@ -27,33 +33,60 @@ class Article extends Model
         'views',
     ];
 
-    public function author()
+    /**
+     * Penulis artikel.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function category()
+    /**
+     * Kategori artikel.
+     *
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
     }
 
-    public function tags()
+    /**
+     * Daftar tag yang terhubung ke artikel.
+     *
+     * @return BelongsToMany<Tag, $this>
+     */
+    public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class, 'article_tag');
     }
 
-    public function comments()
+    /**
+     * Daftar komentar pada artikel.
+     *
+     * @return HasMany<Comment, $this>
+     */
+    public function comments(): HasMany
     {
         return $this->hasMany(Comment::class);
     }
 
-    public function blocks()
+    /**
+     * Blok konten artikel yang diurutkan berdasarkan posisi.
+     *
+     * @return HasMany<ArticleBlock, $this>
+     */
+    public function blocks(): HasMany
     {
         return $this->hasMany(ArticleBlock::class)->orderBy('position');
     }
 
     /**
-     * Get all bookmark records for this article.
+     * Daftar catatan bookmark untuk artikel ini.
+     *
+     * @return HasMany<Bookmark, $this>
      */
     public function bookmarks(): HasMany
     {
@@ -61,63 +94,66 @@ class Article extends Model
     }
 
     /**
-     * Get users who bookmarked this article.
+     * Daftar pengguna yang menyimpan (bookmark) artikel ini.
+     *
+     * @return BelongsToMany<User, $this>
      */
     public function bookmarkedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'bookmarks')->withTimestamps();
     }
 
-    public function scopePublished($query)
+    /**
+     * Batasi query hanya untuk artikel yang sudah terbit.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopePublished(Builder $query): Builder
     {
         return $query->where('status', 'published');
     }
 
-    public function scopeFilter($query, array $filters)
+    /**
+     * {@inheritDoc}
+     */
+    protected function filterSearchColumns(): array
     {
-        $query->when($filters['search'] ?? false, function ($query, $search) {
-            return $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', '%'.$search.'%');
-            });
-        });
-
-        $query->when($filters['category'] ?? false, function ($query, $categorySlug) {
-            $query->whereHas('category', function ($q) use ($categorySlug) {
-                $q->where('slug', $categorySlug);
-            });
-        });
-
-        $query->when($filters['status'] ?? false, function ($query, $status) {
-            return $query->where('status', $status);
-        });
-
-        $query->when($filters['start_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '>=', $date);
-        });
-
-        $query->when($filters['end_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '<=', $date);
-        });
-
-        $query->when($filters['sort'] ?? null, function ($query, $sort) {
-            switch ($sort) {
-                case 'nama_asc':
-                    return $query->orderBy('title', 'asc');
-                case 'nama_desc':
-                    return $query->orderBy('title', 'desc');
-                case 'tanggal_desc':
-                case 'latest':
-                    return $query->latest();
-                case 'tanggal_asc':
-                case 'oldest':
-                    return $query->oldest();
-                default:
-                    return $query->oldest();
-            }
-        });
+        return ['title'];
     }
 
-    public function getThumbnailUrlAttribute()
+    /**
+     * {@inheritDoc}
+     */
+    protected function filterSortColumn(): string
+    {
+        return 'title';
+    }
+
+    /**
+     * Terapkan filter kategori dan status khusus artikel.
+     *
+     * @param  Builder<static>  $query
+     * @param  array<string, mixed>  $filters
+     */
+    protected function applyCustomFilters(Builder $query, array $filters): void
+    {
+        if (! empty($filters['category']) && is_string($filters['category'])) {
+            $categorySlug = $filters['category'];
+            $query->whereHas('category', function (Builder $subQuery) use ($categorySlug): void {
+                $subQuery->where('slug', $categorySlug);
+            });
+        }
+
+        if (! empty($filters['status']) && is_string($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+    }
+
+    /**
+     * URL publik thumbnail artikel.
+     */
+    public function getThumbnailUrlAttribute(): string
     {
         if (empty($this->thumbnail)) {
             return 'https://via.placeholder.com/400x200?text=No+Image';

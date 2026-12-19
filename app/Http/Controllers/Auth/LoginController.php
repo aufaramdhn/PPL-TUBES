@@ -46,7 +46,7 @@ class LoginController extends Controller
             }
 
             return redirect()->intended($tujuan)
-                ->with('success', 'Selamat datang kembali, ' . $user->name . '!');
+                ->with('success', 'Selamat datang kembali, '.$user->name.'!');
         }
 
         return back()->withErrors([

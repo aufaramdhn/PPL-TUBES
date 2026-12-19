@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd version="@package_version@" timestamp="2026-12-18T16:52:16+00:00">
+  <file name="App\Http\Controllers\Auth\GoogleController">
+    <violation beginLine="1" rule="Too complex method code" ruleset="Too complex method code" externalInfoUrl="https://www.phpmetrics.org" priority="2">This class looks really complex.
+
+* Algorithms are complex (Max cyclomatic complexity of class methods is 1)
+
+Maybe you should delegate some code to other objects or split complex method.</violation>
+  </file>
+  <file name="App\Models\">
+    <violation beginLine="1" rule="Stable Abstractions Principle" ruleset="Stable Abstractions Principle" externalInfoUrl="https://www.phpmetrics.org" priority="3">Packages should be either abstract and stable or concrete and unstable.
+
+This package is stable and concrete.</violation>
+    <violation beginLine="1" rule="Stable Dependencies Principle" ruleset="Stable Dependencies Principle" externalInfoUrl="https://www.phpmetrics.org" priority="3">Packages should depend in the direction of stability.
+
+This package is more stable (1) than 1 package(s) that it depends on.
+The packages that are more stable are
+
+* App\Support (0.6670000.3)</violation>
+  </file>
+  <file name="App\Services\ArticleService">
+    <violation beginLine="1" rule="Probably bugged" ruleset="Probably bugged" externalInfoUrl="https://www.phpmetrics.org" priority="3">This component contains in theory 0 bugs.
+
+* Calculation is based on number of operators, operands, cyclomatic complexity
+* See more details at https://en.wikipedia.org/wiki/Halstead_complexity_measures
+
+Maybe you should check your unit tests for this class.</violation>
+  </file>
+  <file name="App\Traits\">
+    <violation beginLine="1" rule="Stable Abstractions Principle" ruleset="Stable Abstractions Principle" externalInfoUrl="https://www.phpmetrics.org" priority="3">Packages should be either abstract and stable or concrete and unstable.
+
+This package is stable and concrete.</violation>
+  </file>
+</pmd>
