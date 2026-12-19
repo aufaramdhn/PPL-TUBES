@@ -18,6 +18,9 @@
                     <a href="/profile"
                         class="md:text-base text-gray-600 text-lg hover:text-white transition text-center hover:bg-blue-700 rounded-md py-2 {{ request()->is('profile') ? 'bg-blue-600 text-white' : '' }}">Profil</a>
 
+                    <a href="{{ route('profile.bookmark.index') }}"
+                        class="md:text-base text-gray-600 text-lg hover:text-white transition text-center hover:bg-blue-700 rounded-md py-2 {{ request()->routeIs('profile.bookmark.*') ? 'bg-blue-600 text-white' : '' }}">Bookmark</a>
+
 
                     @if (Auth::user()->role === 'editor' || Auth::user()->role === 'admin')
                         <a href="{{ route('profile.artikel.index') }}"

@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\CategoryController;
 // 3. Admin Dashboard
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Auth\OnboardingController;
+use App\Http\Controllers\Landing\BookmarkController;
 use App\Http\Controllers\Landing\ProfileController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Landing\UserArticleController;
@@ -133,6 +134,13 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/profile/avatar/delete', [ProfileController::class, 'destroyAvatar'])->name('profile.avatar.delete');
 
             Route::post('/profile/resend-verification', [ProfileController::class, 'resendVerificationProfile'])->middleware(['throttle:6,1'])->name('user.verification.send');
+
+            // Bookmark Artikel User
+            Route::prefix('profile/bookmark')->name('profile.bookmark.')->group(function () {
+                Route::get('/', [BookmarkController::class, 'index'])->name('index');
+                Route::post('/{article}', [BookmarkController::class, 'toggle'])->name('toggle');
+                Route::delete('/{article}', [BookmarkController::class, 'destroy'])->name('destroy');
+            });
 
             // Manajemen Artikel User (Penulis) - hanya role editor/admin
             Route::middleware(['editor'])->prefix('profile/artikel')->name('profile.artikel.')->group(function () {

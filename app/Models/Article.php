@@ -84,6 +84,26 @@ class Article extends Model
     }
 
     /**
+     * Daftar catatan bookmark untuk artikel ini.
+     *
+     * @return HasMany<Bookmark, $this>
+     */
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    /**
+     * Daftar pengguna yang menyimpan (bookmark) artikel ini.
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function bookmarkedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'bookmarks')->withTimestamps();
+    }
+
+    /**
      * Batasi query hanya untuk artikel yang sudah terbit.
      *
      * @param  Builder<self>  $query

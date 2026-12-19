@@ -6,6 +6,7 @@ use App\Traits\Filterable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -111,5 +112,33 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&color=7F9CF5&background=EBF4FF';
+    }
+
+    /**
+     * Daftar catatan bookmark milik pengguna.
+     *
+     * @return HasMany<Bookmark, $this>
+     */
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    /**
+     * Daftar artikel yang disimpan (bookmark) oleh pengguna.
+     *
+     * @return BelongsToMany<Article, $this>
+     */
+    public function bookmarkedArticles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'bookmarks')->withTimestamps();
+    }
+
+    /**
+     * Periksa apakah pengguna telah menyimpan artikel tertentu.
+     */
+    public function hasBookmarked(Article $article): bool
+    {
+        return $this->bookmarks()->where('article_id', $article->id)->exists();
     }
 }
