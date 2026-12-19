@@ -1,0 +1,526 @@
+
+   FAIL  Tests\Feature\ArticleOwnershipTest
+  ⨯ editor cannot view other authors article in profile area                                                     1.37s  
+  ⨯ editor cannot open edit form of other authors article                                                        0.04s  
+  ⨯ editor cannot update other authors article                                                                   0.04s  
+  ⨯ editor cannot delete other authors article                                                                   0.05s  
+  ⨯ editor cannot archive other authors article                                                                  0.03s  
+  ⨯ editor cannot restore other authors article                                                                  0.02s  
+  ⨯ owner can view edit and update own article                                                                   0.68s  
+  ⨯ owner archive clears published at like admin                                                                 0.02s  
+  ✓ owner can restore and delete own article                                                                     0.03s  
+  ⨯ admin update preserves original author                                                                       0.03s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot view other authors article in profile area                
+  Expected response status code [403] but received 500.
+Failed asserting that 500 is identical to 403.
+
+The following exception occurred during the last request:
+
+ErrorException: Undefined variable $recommendations in <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php:100
+Stack trace:
+#0 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(267): Illuminate\Foundation\Bootstrap\HandleExceptions->handleError(2, 'Undefined varia...', '<project>...', 100)
+#1 <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php(100): Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():266}(2, 'Undefined varia...', '<project>...', 100)
+#2 <project>\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(133): require('<project>...')
+#3 <project>\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(134): Illuminate\Filesystem\Filesystem::{closure:Illuminate\Filesystem\Filesystem::getRequire():130}()
+#4 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(54): Illuminate\Filesystem\Filesystem->getRequire('<project>...', Array)
+#5 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath('<project>...', Array)
+#6 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get('<project>...', Array)
+#7 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#8 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#9 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#10 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent(Object(Illuminate\View\View))
+#11 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct(Object(Illuminate\View\View), 200, Array)
+#12 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#13 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#14 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#15 <project>\app\Http\Middleware\EnsureUserIsOnboarded.php(32): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#16 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnsureUserIsOnboarded->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\EnsureEmailIsVerified.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#18 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\EnsureEmailIsVerified->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 <project>\app\Http\Middleware\CheckBanned.php(24): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#20 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\CheckBanned->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 <project>\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#22 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#24 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#26 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 <project>\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#28 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#30 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#31 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#33 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#35 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#37 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#38 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#39 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#40 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#41 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#42 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}(Object(Illuminate\Http\Request))
+#43 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#44 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#47 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#50 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#52 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#54 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#56 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#58 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#60 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#62 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#63 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#64 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#65 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
+#66 <project>\tests\Feature\ArticleOwnershipTest.php(66): Illuminate\Foundation\Testing\TestCase->get('http://localhos...')
+#67 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ArticleOwnershipTest->test_editor_cannot_view_other_authors_article_in_profile_area()
+#68 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_editor_can...', Array)
+#69 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#70 <project>\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#71 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ArticleOwnershipTest))
+#72 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#73 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#74 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#75 <project>\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#76 <project>\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#77 <project>\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#78 <project>\vendor\pestphp\pest\bin\pest(196): Pest\Kernel->handle(Array, Array)
+#79 <project>\vendor\pestphp\pest\bin\pest(204): {closure:<project>\vendor\pestphp\pest\bin\pest:19}()
+#80 {main}
+
+Next Illuminate\View\ViewException: Undefined variable $recommendations (View: <project>\resources\views\pages\detail-artikel.blade.php) in <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php:100
+Stack trace:
+#0 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(56): Illuminate\View\Engines\CompilerEngine->handleViewException(Object(ErrorException), 2)
+#1 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath('<project>...', Array)
+#2 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get('<project>...', Array)
+#3 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#4 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#5 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#6 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent(Object(Illuminate\View\View))
+#7 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct(Object(Illuminate\View\View), 200, Array)
+#8 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#9 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#10 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#11 <project>\app\Http\Middleware\EnsureUserIsOnboarded.php(32): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#12 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnsureUserIsOnboarded->handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\EnsureEmailIsVerified.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#14 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\EnsureEmailIsVerified->handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 <project>\app\Http\Middleware\CheckBanned.php(24): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#16 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\CheckBanned->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 <project>\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#18 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#20 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#22 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 <project>\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#24 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#26 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#27 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#29 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#31 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#33 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#34 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#35 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#36 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#37 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#38 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}(Object(Illuminate\Http\Request))
+#39 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#40 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#43 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#46 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#48 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#50 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#52 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#54 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#56 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#58 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#59 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#60 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#61 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
+#62 <project>\tests\Feature\ArticleOwnershipTest.php(66): Illuminate\Foundation\Testing\TestCase->get('http://localhos...')
+#63 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ArticleOwnershipTest->test_editor_cannot_view_other_authors_article_in_profile_area()
+#64 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_editor_can...', Array)
+#65 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#66 <project>\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#67 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ArticleOwnershipTest))
+#68 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#69 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#70 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#71 <project>\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#72 <project>\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#73 <project>\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#74 <project>\vendor\pestphp\pest\bin\pest(196): Pest\Kernel->handle(Array, Array)
+#75 <project>\vendor\pestphp\pest\bin\pest(204): {closure:<project>\vendor\pestphp\pest\bin\pest:19}()
+#76 {main}
+
+----------------------------------------------------------------------------------
+
+Undefined variable $recommendations (View: <project>\resources\views\pages\detail-artikel.blade.php)
+
+  at tests\Feature\ArticleOwnershipTest.php:67
+     63▕         $article = $this->makeArticle($owner, ['status' => 'draft', 'published_at' => null]);
+     64▕ 
+     65▕         $this->actingAs($this->makeUser('editor'))
+     66▕             ->get(route('profile.artikel.show', $article->slug))
+  ➜  67▕             ->assertForbidden();
+     68▕     }
+     69▕ 
+     70▕     public function test_editor_cannot_open_edit_form_of_other_authors_article(): void
+     71▕     {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot open edit form of other authors article                   
+  Expected response status code [403] but received 200.
+Failed asserting that 200 is identical to 403.
+
+  at tests\Feature\ArticleOwnershipTest.php:76
+     72▕         $article = $this->makeArticle($this->makeUser('editor'));
+     73▕ 
+     74▕         $this->actingAs($this->makeUser('editor'))
+     75▕             ->get(route('profile.artikel.edit', $article))
+  ➜  76▕             ->assertForbidden();
+     77▕     }
+     78▕ 
+     79▕     public function test_editor_cannot_update_other_authors_article(): void
+     80▕     {
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot update other authors article                              
+  Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+  at tests\Feature\ArticleOwnershipTest.php:86
+     82▕         $article = $this->makeArticle($owner, ['title' => 'Judul Asli']);
+     83▕ 
+     84▕         $this->actingAs($this->makeUser('editor'))
+     85▕             ->put(route('profile.artikel.update', $article), $this->updatePayload())
+  ➜  86▕             ->assertForbidden();
+     87▕ 
+     88▕         $article->refresh();
+     89▕         $this->assertSame('Judul Asli', $article->title);
+     90▕         $this->assertSame($owner->id, (int) $article->user_id);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot delete other authors article                              
+  Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+  at tests\Feature\ArticleOwnershipTest.php:99
+     95▕         $article = $this->makeArticle($this->makeUser('editor'));
+     96▕ 
+     97▕         $this->actingAs($this->makeUser('editor'))
+     98▕             ->delete(route('profile.artikel.destroy', $article))
+  ➜  99▕             ->assertForbidden();
+    100▕ 
+    101▕         $this->assertModelExists($article);
+    102▕     }
+    103▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot archive other authors article                             
+  Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+  at tests\Feature\ArticleOwnershipTest.php:110
+    106▕         $article = $this->makeArticle($this->makeUser('editor'));
+    107▕ 
+    108▕         $this->actingAs($this->makeUser('editor'))
+    109▕             ->patch(route('profile.artikel.archive', $article))
+  ➜ 110▕             ->assertForbidden();
+    111▕ 
+    112▕         $this->assertSame('published', $article->fresh()->status);
+    113▕     }
+    114▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > editor cannot restore other authors article                             
+  Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+  at tests\Feature\ArticleOwnershipTest.php:121
+    117▕         $article = $this->makeArticle($this->makeUser('editor'), ['status' => 'archived', 'published_at' => null]);
+    118▕ 
+    119▕         $this->actingAs($this->makeUser('editor'))
+    120▕             ->patch(route('profile.artikel.restore', $article))
+  ➜ 121▕             ->assertForbidden();
+    122▕ 
+    123▕         $this->assertSame('archived', $article->fresh()->status);
+    124▕     }
+    125▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > owner can view edit and update own article                              
+  Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+The following exception occurred during the last request:
+
+ErrorException: Undefined variable $recommendations in <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php:100
+Stack trace:
+#0 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\HandleExceptions.php(267): Illuminate\Foundation\Bootstrap\HandleExceptions->handleError(2, 'Undefined varia...', '<project>...', 100)
+#1 <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php(100): Illuminate\Foundation\Bootstrap\HandleExceptions->{closure:Illuminate\Foundation\Bootstrap\HandleExceptions::forwardsTo():266}(2, 'Undefined varia...', '<project>...', 100)
+#2 <project>\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(133): require('<project>...')
+#3 <project>\vendor\laravel\framework\src\Illuminate\Filesystem\Filesystem.php(134): Illuminate\Filesystem\Filesystem::{closure:Illuminate\Filesystem\Filesystem::getRequire():130}()
+#4 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(54): Illuminate\Filesystem\Filesystem->getRequire('<project>...', Array)
+#5 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath('<project>...', Array)
+#6 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get('<project>...', Array)
+#7 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#8 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#9 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#10 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent(Object(Illuminate\View\View))
+#11 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct(Object(Illuminate\View\View), 200, Array)
+#12 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#13 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#14 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#15 <project>\app\Http\Middleware\EnsureUserIsOnboarded.php(32): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#16 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnsureUserIsOnboarded->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\EnsureEmailIsVerified.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#18 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\EnsureEmailIsVerified->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 <project>\app\Http\Middleware\CheckBanned.php(24): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#20 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\CheckBanned->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 <project>\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#22 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#24 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#26 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#27 <project>\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#28 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#30 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#31 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#33 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#34 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#35 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#36 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#37 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#38 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#39 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#40 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#41 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#42 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}(Object(Illuminate\Http\Request))
+#43 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#44 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#47 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#50 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#52 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#54 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#56 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#58 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#59 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#60 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#61 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#62 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#63 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#64 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#65 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
+#66 <project>\tests\Feature\ArticleOwnershipTest.php(131): Illuminate\Foundation\Testing\TestCase->get('http://localhos...')
+#67 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ArticleOwnershipTest->test_owner_can_view_edit_and_update_own_article()
+#68 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_owner_can_...', Array)
+#69 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#70 <project>\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#71 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ArticleOwnershipTest))
+#72 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#73 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#74 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#75 <project>\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#76 <project>\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#77 <project>\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#78 <project>\vendor\pestphp\pest\bin\pest(196): Pest\Kernel->handle(Array, Array)
+#79 <project>\vendor\pestphp\pest\bin\pest(204): {closure:<project>\vendor\pestphp\pest\bin\pest:19}()
+#80 {main}
+
+Next Illuminate\View\ViewException: Undefined variable $recommendations (View: <project>\resources\views\pages\detail-artikel.blade.php) in <project>\storage\framework\views\bf0313d263436030570b23ddc143ead8.php:100
+Stack trace:
+#0 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\PhpEngine.php(56): Illuminate\View\Engines\CompilerEngine->handleViewException(Object(ErrorException), 2)
+#1 <project>\vendor\laravel\framework\src\Illuminate\View\Engines\CompilerEngine.php(72): Illuminate\View\Engines\PhpEngine->evaluatePath('<project>...', Array)
+#2 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(208): Illuminate\View\Engines\CompilerEngine->get('<project>...', Array)
+#3 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(191): Illuminate\View\View->getContents()
+#4 <project>\vendor\laravel\framework\src\Illuminate\View\View.php(160): Illuminate\View\View->renderContents()
+#5 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(83): Illuminate\View\View->render()
+#6 <project>\vendor\laravel\framework\src\Illuminate\Http\Response.php(41): Illuminate\Http\Response->setContent(Object(Illuminate\View\View))
+#7 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(935): Illuminate\Http\Response->__construct(Object(Illuminate\View\View), 200, Array)
+#8 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(902): Illuminate\Routing\Router::toResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#9 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Routing\Router->prepareResponse(Object(Illuminate\Http\Request), Object(Illuminate\View\View))
+#10 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Routing\Router->{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#11 <project>\app\Http\Middleware\EnsureUserIsOnboarded.php(32): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#12 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\EnsureUserIsOnboarded->handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\EnsureEmailIsVerified.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#14 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\EnsureEmailIsVerified->handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 <project>\app\Http\Middleware\CheckBanned.php(24): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#16 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): App\Http\Middleware\CheckBanned->handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 <project>\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(49): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#18 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 <project>\vendor\laravel\framework\src\Illuminate\Auth\Middleware\Authenticate.php(62): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#20 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Auth\Middleware\Authenticate->handle(Object(Illuminate\Http\Request), Object(Closure))
+#21 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestForgery.php(103): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#22 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestForgery->handle(Object(Illuminate\Http\Request), Object(Closure))
+#23 <project>\vendor\laravel\framework\src\Illuminate\View\Middleware\ShareErrorsFromSession.php(47): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#24 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\View\Middleware\ShareErrorsFromSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#25 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(113): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#26 <project>\vendor\laravel\framework\src\Illuminate\Session\Middleware\StartSession.php(62): Illuminate\Session\Middleware\StartSession->handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#27 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Session\Middleware\StartSession->handle(Object(Illuminate\Http\Request), Object(Closure))
+#28 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse.php(33): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#29 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse->handle(Object(Illuminate\Http\Request), Object(Closure))
+#30 <project>\vendor\laravel\framework\src\Illuminate\Cookie\Middleware\EncryptCookies.php(75): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#31 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Cookie\Middleware\EncryptCookies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#32 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#33 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#34 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(802): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#35 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(768): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#36 <project>\vendor\laravel\framework\src\Illuminate\Routing\Router.php(758): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#37 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(202): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#38 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(181): Illuminate\Foundation\Http\Kernel->{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():199}(Object(Illuminate\Http\Request))
+#39 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:Illuminate\Pipeline\Pipeline::prepareDestination():179}(Object(Illuminate\Http\Request))
+#40 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(30): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(40): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#43 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(52): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(28): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#46 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#48 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(59): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#50 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(63): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#52 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(20): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#54 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#55 <project>\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#56 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(220): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#57 <project>\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(140): Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():195}:196}(Object(Illuminate\Http\Request))
+#58 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(177): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#59 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(146): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#60 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(594): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#61 <project>\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(352): Illuminate\Foundation\Testing\TestCase->call('GET', 'http://localhos...', Array, Array, Array, Array)
+#62 <project>\tests\Feature\ArticleOwnershipTest.php(131): Illuminate\Foundation\Testing\TestCase->get('http://localhos...')
+#63 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1318): Tests\Feature\ArticleOwnershipTest->test_owner_can_view_edit_and_update_own_article()
+#64 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(1355): PHPUnit\Framework\TestCase->invokeTestMethod('test_owner_can_...', Array)
+#65 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(521): PHPUnit\Framework\TestCase->runTest()
+#66 <project>\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(99): PHPUnit\Framework\TestCase->runBare()
+#67 <project>\vendor\phpunit\phpunit\src\Framework\TestCase.php(361): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ArticleOwnershipTest))
+#68 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestCase->run()
+#69 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#70 <project>\vendor\phpunit\phpunit\src\Framework\TestSuite.php(374): PHPUnit\Framework\TestSuite->run()
+#71 <project>\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#72 <project>\vendor\phpunit\phpunit\src\TextUI\Application.php(229): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#73 <project>\vendor\pestphp\pest\src\Kernel.php(103): PHPUnit\TextUI\Application->run(Array)
+#74 <project>\vendor\pestphp\pest\bin\pest(196): Pest\Kernel->handle(Array, Array)
+#75 <project>\vendor\pestphp\pest\bin\pest(204): {closure:<project>\vendor\pestphp\pest\bin\pest:19}()
+#76 {main}
+
+----------------------------------------------------------------------------------
+
+Undefined variable $recommendations (View: <project>\resources\views\pages\detail-artikel.blade.php)
+
+  at tests\Feature\ArticleOwnershipTest.php:131
+    127▕     {
+    128▕         $owner = $this->makeUser('editor');
+    129▕         $article = $this->makeArticle($owner);
+    130▕ 
+  ➜ 131▕         $this->actingAs($owner)->get(route('profile.artikel.show', $article->slug))->assertOk();
+    132▕         $this->actingAs($owner)->get(route('profile.artikel.edit', $article))->assertOk();
+    133▕ 
+    134▕         $this->actingAs($owner)
+    135▕             ->put(route('profile.artikel.update', $article), $this->updatePayload())
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > owner archive clears published at like admin                            
+  Failed asserting that Illuminate\Support\Carbon Object #4443 (
+    'endOfTime' => false,
+    'startOfTime' => false,
+    'constructedObjectId' => 4443,
+    'clock' => null,
+    'localMonthsOverflow' => null,
+    'localYearsOverflow' => null,
+    'localStrictModeEnabled' => null,
+    'localHumanDiffOptions' => null,
+    'localToStringFormat' => null,
+    'localSerializer' => null,
+    'localMacros' => null,
+    'localGenericMacros' => null,
+    'localFormatFunction' => null,
+    'localTranslator' => null,
+    'dumpProperties' => Array &0 [
+        0 => 'date',
+        1 => 'timezone_type',
+        2 => 'timezone',
+    ],
+    'dumpLocale' => null,
+    'dumpDateProperties' => null,
+    'date' => '2026-12-18 15:26:15.000000',
+    'timezone_type' => 3,
+    'timezone' => 'Asia/Jakarta',
+) is null.
+
+  at tests\Feature\ArticleOwnershipTest.php:153
+    149▕         $this->actingAs($owner)->patch(route('profile.artikel.archive', $article))->assertRedirect();
+    150▕ 
+    151▕         $article->refresh();
+    152▕         $this->assertSame('archived', $article->status);
+  ➜ 153▕         $this->assertNull($article->published_at);
+    154▕     }
+    155▕ 
+    156▕     public function test_owner_can_restore_and_delete_own_article(): void
+    157▕     {
+
+  1   tests\Feature\ArticleOwnershipTest.php:153
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleOwnershipTest > admin update preserves original author                                  
+  Failed asserting that 2 is identical to 1.
+
+  at tests\Feature\ArticleOwnershipTest.php:181
+    177▕             ->assertSessionHasNoErrors();
+    178▕ 
+    179▕         $article->refresh();
+    180▕         $this->assertSame('Judul Hasil Edit', $article->title);
+  ➜ 181▕         $this->assertSame($owner->id, (int) $article->user_id);
+    182▕     }
+    183▕ }
+    184▕
+
+  1   tests\Feature\ArticleOwnershipTest.php:181
+
+
+  Tests:    9 failed, 1 passed (17 assertions)
+  Duration: 2.54s
+

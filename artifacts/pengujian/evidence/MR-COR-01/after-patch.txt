@@ -1,0 +1,16 @@
+
+   PASS  Tests\Feature\RoleEscalationTest
+  ✓ user cannot escalate to admin via profile update                                                             0.40s  
+  ✓ editor cannot escalate to admin via profile update                                                           0.03s  
+  ✓ user can switch to editor                                                                                    0.02s  
+  ✓ editor can switch back to user                                                                               0.02s  
+  ✓ admin keeps admin role when updating profile                                                                 0.02s  
+  ✓ admin cannot demote self via profile update                                                                  0.03s  
+  ✓ user role cannot access article management                                                                   0.28s  
+  ✓ editor can access article management                                                                         0.07s  
+  ✓ onboarding reader choice is stored as user role                                                              0.02s  
+  ✓ onboarding rejects legacy viewer and admin roles                                                             0.02s  
+
+  Tests:    10 passed (30 assertions)
+  Duration: 1.17s
+

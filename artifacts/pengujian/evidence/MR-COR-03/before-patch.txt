@@ -1,0 +1,1335 @@
+
+   FAIL  Tests\Feature\ArticleXssSanitizationTest
+  ⨯ public article page does not render raw xss payload                                                          0.40s  
+  ⨯ admin article page does not render raw xss payload                                                           4.55s  
+  ⨯ content is sanitized before saving from user article form                                                    0.07s  
+  ⨯ content is sanitized before saving from admin form                                                           0.02s  
+  ✓ safe quill formatting is preserved                                                                           0.02s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleXssSanitizationTest > public article page does not render raw xss payload               
+  Expected: <!DOCTYPE html>\n
+<html lang="en">\n
+\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <title>Judul artikel-6b24f0eceaac7 - FocusToday</title>\n
+    <link rel="icon" href="http://localhost/favicon.ico" type="image/x-icon">\n
+    <link rel="preload" as="style" href="http://localhost/build/assets/app-DG8X0iaM.css" /><link rel="preload" as="style" href="http://localhost/build/assets/app-Bf4bJ6eu.css" /><link rel="modulepreload" as="script" href="http://localhost/build/assets/app-BeNSGlMI.js" /><link rel="stylesheet" href="http://localhost/build/assets/app-DG8X0iaM.css" /><link rel="stylesheet" href="http://localhost/build/assets/app-Bf4bJ6eu.css" /><script type="module" src="http://localhost/build/assets/app-BeNSGlMI.js"></script>    <link rel="preconnect" href="https://fonts.googleapis.com">\n
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">\n
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">\n
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>\n
+</head>\n
+\n
+<body class="bg-gray-100 admin" x-data="{\n
+    sidebarOpen: false,\n
+    isDesktop: window.innerWidth >= 768,\n
+    showModal: false,\n
+    showModal: false,\n
+    modalUrl: '',\n
+    modalMethod: 'POST',\n
+    modalTitle: '',\n
+    modalMessage: '',\n
+    modalType: '',\n
+    modalButtonText: '',\n
+    confirmAction(url, method, title, message, type, btnText) {\n
+        this.modalUrl = url;\n
+        this.modalMethod = method;\n
+        this.modalTitle = title;\n
+        this.modalMessage = message;\n
+        this.modalType = type;\n
+        this.modalButtonText = btnText;\n
+        this.showModal = true;\n
+    }\n
+}" @resize.window="isDesktop = window.innerWidth >= 768">\n
+\n
+    <header class="bg-white shadow-md shadow-gray-200 fixed top-0 left-0 right-0 z-[9999]"\n
+        style="overflow: visible !important;" x-data="{ mobileOpen: false }" @click.outside="mobileOpen = false">\n
+\n
+        <div class="bg-white relative z-[10000] border-b border-gray-100">\n
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">\n
+\n
+                <div class="flex-shrink-0">\n
+                    <h1 class="text-xl lg:text-3xl font-bold text-blue-950 tracking-tight">FocusToday</h1>\n
+                </div>\n
+\n
+                <div class="flex items-center gap-3">\n
+\n
+                    <div class="hidden lg:block text-sm mr-2">\n
+                        <form action="http://localhost/pencarian" method="GET" class="flex items-center gap-2">\n
+                            <input type="text" name="search" value=""\n
+                                class="bg-gray-100 rounded-full px-4 py-2 border border-transparent focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-0 w-64 transition-all text-sm"\n
+                                placeholder="Cari berita...">\n
+                            <button type="submit"\n
+                                class="bg-blue-600 text-white rounded-full p-2 hover:bg-blue-700 transition shadow-sm">\n
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"\n
+                                    viewBox="0 0 24 24" stroke="currentColor">\n
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />\n
+                                </svg>\n
+                            </button>\n
+                        </form>\n
+                    </div>\n
+\n
+                                            <div class="hidden lg:flex items-center gap-3">\n
+                            <a href="http://localhost/login"\n
+                                class="text-gray-600 font-medium text-sm hover:text-blue-600 transition">Masuk</a>\n
+                            <span class="h-4 w-[1px] bg-gray-300"></span>\n
+                            <a href="http://localhost/register"\n
+                                class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-full hover:bg-blue-700 transition shadow-sm">Daftar</a>\n
+                        </div>\n
+                    \n
+                    \n
+                    <button class="cursor-pointer lg:hidden p-2 hover:bg-gray-100 rounded-md transition"\n
+                        @click="mobileOpen = !mobileOpen">\n
+                        <svg x-show="!mobileOpen" class="w-6 h-6 text-gray-700" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 4H21V6H3V4ZM9 11H21V13H9V11ZM3 18H21V20H3V18Z"/></svg>                        <svg x-show="mobileOpen" style="display: none;" class="w-6 h-6 text-gray-700" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M11.9997 10.5865L16.9495 5.63672L18.3637 7.05093L13.4139 12.0007L18.3637 16.9504L16.9495 18.3646L11.9997 13.4149L7.04996 18.3646L5.63574 16.9504L10.5855 12.0007L5.63574 7.05093L7.04996 5.63672L11.9997 10.5865Z"/></svg>                    </button>\n
+                </div>\n
+            </div>\n
+        </div>\n
+\n
+        <div class="hidden lg:block bg-gray-900 text-white relative z-[999]" style="overflow: visible !important;">\n
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">\n
+\n
+                <div class="flex items-center justify-between w-full h-12">\n
+\n
+                    <div class="flex items-center gap-8 text-sm font-semibold tracking-wide flex-1">\n
+                        <a href="/"\n
+                            class="hover:text-blue-400 py-3 border-b-2 border-transparent hover:border-blue-400 transition ">HOME</a>\n
+                        <a href="http://localhost/terbaru"\n
+                            class="hover:text-blue-400 py-3 border-b-2 border-transparent hover:border-blue-400 transition ">TERBARU</a>\n
+\n
+                                                                                    <a href="http://localhost/kategori/teknologi"\n
+                                    class="hover:text-blue-400 uppercase py-3 border-b-2 border-transparent hover:border-blue-400 transition ">\n
+                                    Teknologi\n
+                                </a>\n
+                                                                        </div>\n
+\n
+                                    </div>\n
+            </div>\n
+        </div>\n
+\n
+        <div x-show="mobileOpen" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"\n
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0"\n
+            x-transition:leave-end="opacity-0 -translate-y-2"\n
+            class="lg:hidden fixed inset-0 z-[9998] bg-gray-900 text-white pt-24 pb-10 overflow-y-auto"\n
+            style="display: none;">\n
+\n
+            <div class="px-6 flex flex-col gap-6 min-h-full">\n
+\n
+                <div class="flex gap-2">\n
+                    <form action="http://localhost/pencarian" method="GET" class="flex items-center gap-2">\n
+                        <input type="text" name="search" value=""\n
+                            class="bg-gray-800 text-white w-full rounded-md px-4 py-3 border border-gray-700 focus:outline-none focus:border-blue-500"\n
+                            placeholder="Cari berita...">\n
+                        <button type="submit"\n
+                            class="bg-blue-600 text-white rounded-md px-4 py-3 font-semibold">Cari</button>\n
+                    </form>\n
+                </div>\n
+\n
+                <div class="flex flex-col gap-4 text-lg">\n
+                    <a href="/"\n
+                        class="hover:text-blue-400 font-medium border-b border-gray-800 pb-2 ">HOME</a>\n
+                    <a href="http://localhost/terbaru"\n
+                        class="hover:text-blue-400 font-medium border-b border-gray-800 pb-2 ">TERBARU</a>\n
+\n
+                                                                        <a href="http://localhost/kategori/teknologi"\n
+                                class="hover:text-blue-400 font-medium uppercase border-b border-gray-800 pb-2 ">\n
+                                Teknologi\n
+                            </a>\n
+                                            \n
+                    \n
+                                            <div class="mt-4 flex flex-col gap-3">\n
+                            <a href="http://localhost/login"\n
+                                class="text-center w-full bg-gray-800 py-3 rounded text-white font-semibold">Masuk</a>\n
+                            <a href="http://localhost/register"\n
+                                class="text-center w-full bg-blue-600 py-3 rounded text-white font-semibold">Daftar</a>\n
+                        </div>\n
+                                    </div>\n
+\n
+                <div class="h-10"></div>\n
+            </div>\n
+        </div>\n
+\n
+    </header>\n
+\n
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen mt-14 lg:mt-28 relative z-0">\n
+\n
+                    <a href="http://localhost" class="text-sm text-blue-500 hover:underline mb-6 inline-block">\n
+                Back to Home\n
+            </a>\n
+        \n
+        <div class="max-w-full mx-auto">\n
+        <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8">\n
+            <div class="flex flex-col gap-6">\n
+                <div class="border-b border-gray-200 pb-6">\n
+                    <span class="inline-block px-3 py-1 bg-blue-600 text-white text-sm font-medium rounded-full mb-4">\n
+                        Teknologi\n
+                    </span>\n
+                    <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight">Judul artikel-6b24f0eceaac7\n
+                    </h1>\n
+\n
+                    <div class="flex items-center gap-4 text-sm text-gray-600">\n
+                        <div class="flex items-center gap-2">\n
+                            <img src="https://ui-avatars.com/api/?name=Mrs.+Juliana+Glover+DVM&amp;color=7F9CF5&amp;background=EBF4FF" alt="User Avatar"\n
+                                class="w-10 h-10 rounded-full object-cover" alt="Author">\n
+                            <div>\n
+                                <span class="font-semibold text-gray-900">Mrs. Juliana Glover DVM</span>\n
+                                <span class="text-gray-400 mx-2">|</span>\n
+                                <span>editor</span>\n
+                            </div>\n
+                        </div>\n
+                        <span class="text-gray-400">•</span>\n
+                        <span>18 December 2026</span>\n
+                    </div>\n
+                </div>\n
+\n
+                <div>\n
+                    <img src="https://via.placeholder.com/400x200?text=No+Image" alt="Judul artikel-6b24f0eceaac7"\n
+                        class="w-full h-[400px] object-cover rounded-lg">\n
+                </div>\n
+\n
+                <article class="prose prose-lg max-w-none text-gray-800 leading-relaxed">\n
+\n
+                                                                            <div class="mb-4">\n
+                                    <p>Halo <strong>dunia</strong></p><script>alert("xss-script")</script><img src="x" onerror="alert('xss-onerror')"><p onclick="alert('xss-onclick')">klik</p><a href="javascript:alert('xss-href')">tautan jahat</a><iframe src="https://evil.example"></iframe>\n
+                                </div>\n
+                                                                </article>\n
+\n
+                <div class="flex flex-wrap gap-2 py-4 mt-6 border-t border-gray-100">\n
+                    <span class="text-sm font-semibold text-gray-700 items-center flex">Tags:</span>\n
+\n
+                                            <span class="text-gray-400 text-sm italic">Tidak ada tags</span>\n
+                                    </div>\n
+\n
+                \n
+                <div class="border-t border-gray-200 pt-8 mt-4" id="kolom-komentar">\n
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Komentar</h3>\n
+\n
+                    <form action="http://localhost/detail-artikel/komentar" method="POST"\n
+                        class="bg-gray-50 p-4 rounded-lg mb-6">\n
+                        <input type="hidden" name="_token" value="QPJ8wFe7HnuFBjEA0v0mza2fynuDMsPClYiSirEM" autocomplete="off">                        <input type="hidden" name="article_id" value="1">\n
+\n
+                        <textarea\n
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"\n
+                            rows="3" placeholder="Tulis pendapat Anda tentang artikel ini..." name="content" required></textarea>\n
+\n
+                        <div class="flex justify-end mt-3">\n
+                            <button type="submit"\n
+                                class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm">\n
+                                Kirim Komentar\n
+                            </button>\n
+                        </div>\n
+                    </form>\n
+\n
+                                            <div class="text-center py-12">\n
+                            <div\n
+                                class="inline-flex items-center justify-center w-20 h-20 bg-gray-200 rounded-full mb-4">\n
+                                <svg class="w-10 h-10 text-gray-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>                            </div>\n
+                            <h4 class="text-lg font-semibold text-gray-700 mb-2">Belum ada komentar</h4>\n
+                            <p class="text-sm text-gray-500">Jadilah yang pertama berkomentar di sini</p>\n
+                        </div>\n
+                                    </div>\n
+            </div>\n
+\n
+            <div class="flex flex-col gap-6">\n
+                <div>\n
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 pb-2 border-b border-gray-200">\n
+                        Berita Terkait\n
+                    </h3>\n
+                    <div class="flex flex-col gap-4">\n
+                                                    <p class="text-sm text-gray-500 italic">Belum ada berita terkait.</p>\n
+                                            </div>\n
+                </div>\n
+            </div>\n
+        </div>\n
+    </div>\n
+    </main>\n
+\n
+    <footer class="bg-gray-900 text-white">\n
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center py-10 gap-6">\n
+            <h1 class="text-4xl font-bold">FocusToday</h1>\n
+            <div class="flex gap-4">\n
+                <a href="" class="bg-amber-50 px-3 py-3 rounded-full text-black text">\n
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M13 9H17.5L17 11H13V20H11V11H7V9H11V7.12777C11 5.34473 11.1857 4.69816 11.5343 4.04631C11.8829 3.39446 12.3945 2.88288 13.0463 2.53427C13.6982 2.18565 14.3447 2 16.1278 2C16.6498 2 17.1072 2.05 17.5 2.15V4H16.1278C14.8041 4 14.401 4.07784 13.9895 4.29789C13.6862 4.46011 13.4601 4.68619 13.2979 4.98951C13.0778 5.40096 13 5.80407 13 7.12777V9Z"/></svg>                </a>\n
+                <a href="" class="bg-amber-50 px-3 py-3 rounded-full text-black text">\n
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12.001 9C10.3436 9 9.00098 10.3431 9.00098 12C9.00098 13.6573 10.3441 15 12.001 15C13.6583 15 15.001 13.6569 15.001 12C15.001 10.3427 13.6579 9 12.001 9ZM12.001 7C14.7614 7 17.001 9.2371 17.001 12C17.001 14.7605 14.7639 17 12.001 17C9.24051 17 7.00098 14.7629 7.00098 12C7.00098 9.23953 9.23808 7 12.001 7ZM18.501 6.74915C18.501 7.43926 17.9402 7.99917 17.251 7.99917C16.5609 7.99917 16.001 7.4384 16.001 6.74915C16.001 6.0599 16.5617 5.5 17.251 5.5C17.9393 5.49913 18.501 6.0599 18.501 6.74915ZM12.001 4C9.5265 4 9.12318 4.00655 7.97227 4.0578C7.18815 4.09461 6.66253 4.20007 6.17416 4.38967C5.74016 4.55799 5.42709 4.75898 5.09352 5.09255C4.75867 5.4274 4.55804 5.73963 4.3904 6.17383C4.20036 6.66332 4.09493 7.18811 4.05878 7.97115C4.00703 9.0752 4.00098 9.46105 4.00098 12C4.00098 14.4745 4.00753 14.8778 4.05877 16.0286C4.0956 16.8124 4.2012 17.3388 4.39034 17.826C4.5591 18.2606 4.7605 18.5744 5.09246 18.9064C5.42863 19.2421 5.74179 19.4434 6.17187 19.6094C6.66619 19.8005 7.19148 19.9061 7.97212 19.9422C9.07618 19.9939 9.46203 20 12.001 20C14.4755 20 14.8788 19.9934 16.0296 19.9422C16.8117 19.9055 17.3385 19.7996 17.827 19.6106C18.2604 19.4423 18.5752 19.2402 18.9074 18.9085C19.2436 18.5718 19.4445 18.2594 19.6107 17.8283C19.8013 17.3358 19.9071 16.8098 19.9432 16.0289C19.9949 14.9248 20.001 14.5389 20.001 12C20.001 9.52552 19.9944 9.12221 19.9432 7.97137C19.9064 7.18906 19.8005 6.66149 19.6113 6.17318C19.4434 5.74038 19.2417 5.42635 18.9084 5.09255C18.573 4.75715 18.2616 4.55693 17.8271 4.38942C17.338 4.19954 16.8124 4.09396 16.0298 4.05781C14.9258 4.00605 14.5399 4 12.001 4ZM12.001 2C14.7176 2 15.0568 2.01 16.1235 2.06C17.1876 2.10917 17.9135 2.2775 18.551 2.525C19.2101 2.77917 19.7668 3.1225 20.3226 3.67833C20.8776 4.23417 21.221 4.7925 21.476 5.45C21.7226 6.08667 21.891 6.81333 21.941 7.8775C21.9885 8.94417 22.001 9.28333 22.001 12C22.001 14.7167 21.991 15.0558 21.941 16.1225C21.8918 17.1867 21.7226 17.9125 21.476 18.55C21.2218 19.2092 20.8776 19.7658 20.3226 20.3217C19.7668 20.8767 19.2076 21.22 18.551 21.475C17.9135 21.7217 17.1876 21.89 16.1235 21.94C15.0568 21.9875 14.7176 22 12.001 22C9.28431 22 8.94514 21.99 7.87848 21.94C6.81431 21.8908 6.08931 21.7217 5.45098 21.475C4.79264 21.2208 4.23514 20.8767 3.67931 20.3217C3.12348 19.7658 2.78098 19.2067 2.52598 18.55C2.27848 17.9125 2.11098 17.1867 2.06098 16.1225C2.01348 15.0558 2.00098 14.7167 2.00098 12C2.00098 9.28333 2.01098 8.94417 2.06098 7.8775C2.11014 6.8125 2.27848 6.0875 2.52598 5.45C2.78014 4.79167 3.12348 4.23417 3.67931 3.67833C4.23514 3.1225 4.79348 2.78 5.45098 2.525C6.08848 2.2775 6.81348 2.11 7.87848 2.06C8.94514 2.0125 9.28431 2 12.001 2Z"/></svg>                </a>\n
+                <a href="" class="bg-amber-50 px-3 py-3 rounded-full text-black text">\n
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19.6069 6.99482C19.5307 6.69695 19.3152 6.47221 19.0684 6.40288C18.6299 6.28062 16.501 6 12.001 6C7.50098 6 5.37252 6.28073 4.93225 6.40323C4.68776 6.47123 4.4723 6.69593 4.3951 6.99482C4.2863 7.41923 4.00098 9.19595 4.00098 12C4.00098 14.804 4.2863 16.5808 4.3954 17.0064C4.47126 17.3031 4.68676 17.5278 4.93251 17.5968C5.37252 17.7193 7.50098 18 12.001 18C16.501 18 18.6299 17.7194 19.0697 17.5968C19.3142 17.5288 19.5297 17.3041 19.6069 17.0052C19.7157 16.5808 20.001 14.8 20.001 12C20.001 9.2 19.7157 7.41923 19.6069 6.99482ZM21.5442 6.49818C22.001 8.28 22.001 12 22.001 12C22.001 12 22.001 15.72 21.5442 17.5018C21.2897 18.4873 20.547 19.2618 19.6056 19.5236C17.8971 20 12.001 20 12.001 20C12.001 20 6.10837 20 4.39637 19.5236C3.45146 19.2582 2.70879 18.4836 2.45774 17.5018C2.00098 15.72 2.00098 12 2.00098 12C2.00098 12 2.00098 8.28 2.45774 6.49818C2.71227 5.51273 3.45495 4.73818 4.39637 4.47636C6.10837 4 12.001 4 12.001 4C12.001 4 17.8971 4 19.6056 4.47636C20.5505 4.74182 21.2932 5.51636 21.5442 6.49818ZM10.001 15.5V8.5L16.001 12L10.001 15.5Z"/></svg>                </a>\n
+            </div>\n
+            <div class="flex flex-col md:flex-row gap-6 text-center font-medium text-sm md:text-base">\n
+                <a href="/"\n
+                    class="hover:text-blue-400 transition duration-300 ">\n
+                    HOME\n
+                </a>\n
+\n
+                <a href="http://localhost/terbaru"\n
+                    class="hover:text-blue-400 transition duration-300 ">\n
+                    TERBARU\n
+                </a>\n
+\n
+                                                            <a href="http://localhost/kategori/teknologi"\n
+                            class="hover:text-blue-400 transition duration-300 uppercase ">\n
+                            Teknologi\n
+                        </a>\n
+                                                </div>\n
+            <p class="">© FokusToday Media Network. All Right Reserved.</p>\n
+        </div>\n
+    </footer>\n
+\n
+    <template x-teleport="body">\n
+    <div x-show="showModal" style="display: none" x-transition:enter="transition ease-out duration-300"\n
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"\n
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"\n
+        x-transition:leave-end="opacity-0"\n
+        class="fixed inset-0 bg-black/50 z-[77777] flex items-center justify-center p-4">\n
+\n
+        <div @click.outside="showModal = false" x-show="showModal" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"\n
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100"\n
+            x-transition:leave-end="opacity-0 scale-90"\n
+            class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">\n
+\n
+            <div class="flex items-center justify-center w-12 h-12 mx-auto rounded-full mb-4 transition-colors duration-300"\n
+                :class="{\n
+                    'bg-red-100 text-red-600': modalType === 'danger',\n
+                    'bg-yellow-100 text-yellow-600': modalType === 'warning',\n
+                    'bg-green-100 text-green-600': modalType === 'success'\n
+                }">\n
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">\n
+                    </path>\n
+                </svg>\n
+            </div>\n
+\n
+            <div class="text-center">\n
+                <h3 class="text-lg font-bold text-gray-900" x-text="modalTitle"></h3>\n
+                <p class="text-sm text-gray-500 mt-2">\n
+                    <span x-text="modalMessage"></span>\n
+                </p>\n
+            </div>\n
+\n
+            <div class="mt-6 flex justify-center gap-3">\n
+                <button @click="showModal = false" type="button"\n
+                    class="px-4 py-2 bg-gray-200 text-gray-800 text-base font-medium rounded-md hover:bg-gray-300 transition cursor-pointer">\n
+                    Batal\n
+                </button>\n
+\n
+                <form :action="modalUrl" method="POST">\n
+                    <input type="hidden" name="_token" value="QPJ8wFe7HnuFBjEA0v0mza2fynuDMsPClYiSirEM" autocomplete="off">\n
+                    <input type="hidden" name="_method" :value="modalMethod">\n
+\n
+                    <button type="submit"\n
+                        class="px-4 py-2 text-white text-base font-medium rounded-md transition cursor-pointer"\n
+                        :class="{\n
+                            'bg-red-600 hover:bg-red-700': modalType === 'danger',\n
+                            'bg-yellow-500 hover:bg-yellow-600': modalType === 'warning',\n
+                            'bg-green-600 hover:bg-green-700': modalType === 'success'\n
+                        }"\n
+                        x-text="modalButtonText">\n
+                    </button>\n
+                </form>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</template>\n
+\n
+    <div x-data="{\n
+    toasts: [],\n
+    add(message, type = 'success') {\n
+        const id = Date.now();\n
+        const duration = 3000;\n
+\n
+        this.toasts.push({\n
+            id: id,\n
+            message: message,\n
+            type: type || 'success',\n
+            show: true,\n
+            percent: 100\n
+        });\n
+\n
+        setTimeout(() => {\n
+            this.remove(id);\n
+        }, duration + 300);\n
+    },\n
+    remove(id) {\n
+        const index = this.toasts.findIndex(t => t.id === id);\n
+        if (index > -1) {\n
+            this.toasts[index].show = false;\n
+            setTimeout(() => {\n
+                this.toasts = this.toasts.filter(t => t.id !== id);\n
+            }, 300);\n
+        }\n
+    },\n
+    initToast() {\n
+        \n
+        \n
+        \n
+            }\n
+}" x-init="initToast()" @notify.window="add($event.detail.message, $event.detail.type)"\n
+    class="fixed top-4 right-0 md:right-4 z-[10001] flex flex-col gap-2 w-full md:w-[400px] px-4 md:px-0 pointer-events-none">\n
+\n
+    <template x-for="toast in toasts" :key="toast.id">\n
+        <div x-show="toast.show" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100"\n
+            x-transition:leave="transition ease-in duration-300" x-transition:leave-start="translate-x-0 opacity-100"\n
+            x-transition:leave-end="translate-x-full opacity-0"\n
+            class="pointer-events-auto relative overflow-hidden w-full bg-white rounded-lg shadow-lg border-l-4"\n
+            :class="{\n
+                'border-green-500': toast.type === 'success',\n
+                'border-red-500': toast.type === 'error',\n
+                'border-blue-500': toast.type === 'info',\n
+                'border-yellow-500': toast.type === 'warning'\n
+            }">\n
+\n
+            <div class="p-4 flex items-start gap-3">\n
+                <div class="flex-shrink-0">\n
+                    <template x-if="toast.type === 'success'">\n
+                        <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">\n
+                            </path>\n
+                        </svg>\n
+                    </template>\n
+                    <template x-if="toast.type === 'error'">\n
+                        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                                d="M6 18L18 6M6 6l12 12"></path>\n
+                        </svg>\n
+                    </template>\n
+                    <template x-if="toast.type === 'info'">\n
+                        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>\n
+                        </svg>\n
+                    </template>\n
+                </div>\n
+\n
+                <div class="flex-1 pt-0.5">\n
+                    <p class="text-sm font-medium text-gray-900" x-text="toast.message"></p>\n
+                </div>\n
+\n
+                <button @click="remove(toast.id)" class="text-gray-400 hover:text-gray-600 transition">\n
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">\n
+                        </path>\n
+                    </svg>\n
+                </button>\n
+            </div>\n
+\n
+            <div x-data="{ width: 100 }" x-init="setTimeout(() => { width = 0 }, 100)"\n
+                class="h-1 absolute bottom-0 left-0 transition-all ease-linear duration-[3000ms]"\n
+                :style="`width: ${width}%`"\n
+                :class="{\n
+                    'bg-green-500': toast.type === 'success',\n
+                    'bg-red-500': toast.type === 'error',\n
+                    'bg-blue-500': toast.type === 'info',\n
+                    'bg-yellow-500': toast.type === 'warning'\n
+                }">\n
+            </div>\n
+        </div>\n
+    </template>\n
+</div>\n
+\n
+    <script>\n
+        document.addEventListener('alpine:init', () => {\n
+            Alpine.data('simpleImageUpload', () => ({\n
+                photoName: null,\n
+                photoPreview: null,\n
+\n
+                updatePreview() {\n
+                    const file = this.$refs.photo.files[0];\n
+                    if (!file) return;\n
+\n
+                    this.photoName = file.name;\n
+                    const reader = new FileReader();\n
+                    reader.onload = (e) => {\n
+                        this.photoPreview = e.target.result;\n
+                    };\n
+                    reader.readAsDataURL(file);\n
+                }\n
+            }));\n
+        });\n
+\n
+        window.thumbnailPreview = function(existingUrl = '') {\n
+            return {\n
+                previewUrl: existingUrl,\n
+\n
+                updatePreview(event) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        if (file.size > 2 * 1024 * 1024) {\n
+                            alert('Ukuran file terlalu besar! Maksimal 2MB.');\n
+                            event.target.value = '';\n
+                            return;\n
+                        }\n
+\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.previewUrl = e.target.result;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removePreview() {\n
+                    this.previewUrl = '';\n
+                    const input = document.getElementById('thumbnail-input');\n
+                    if (input) input.value = '';\n
+                }\n
+            }\n
+        }\n
+\n
+        window.avatarPreview = function(existingUrl, defaultUrl) {\n
+            return {\n
+                previewUrl: existingUrl,\n
+                defaultUrl: defaultUrl,\n
+                isDelete: false,\n
+\n
+                updatePreview(event) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.previewUrl = e.target.result;\n
+                            this.isDelete = false;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removePreview() {\n
+                    this.previewUrl = this.defaultUrl;\n
+                    this.isDelete = true;\n
+                    const input = document.getElementById('avatar-input');\n
+                    if (input) input.value = '';\n
+                },\n
+\n
+                hasImage() {\n
+                    return this.previewUrl !== this.defaultUrl;\n
+                }\n
+            }\n
+        }\n
+\n
+        window.articleBlocks = function(initialBlocks = []) {\n
+            return {\n
+                blocks: Array.isArray(initialBlocks) ? initialBlocks : [],\n
+\n
+                getImageUrl(path) {\n
+                    if (!path) return '';\n
+                    if (path.startsWith('http') || path.startsWith('data:')) {\n
+                        return path;\n
+                    }\n
+                    return '/storage/' + path;\n
+                },\n
+\n
+                addText() {\n
+                    this.blocks.push({\n
+                        type: 'text',\n
+                        content: ''\n
+                    });\n
+                },\n
+\n
+                addImage() {\n
+                    this.blocks.push({\n
+                        type: 'image',\n
+                        content: '',\n
+                        media_path: null,\n
+                        previewUrl: null\n
+                    });\n
+                },\n
+\n
+                removeBlock(index) {\n
+                    this.blocks.splice(index, 1);\n
+                },\n
+\n
+                initEditor(index) {\n
+                    if (typeof Quill === 'undefined') {\n
+                        console.error('Quill JS belum di-load!');\n
+                        return;\n
+                    }\n
+\n
+                    this.$nextTick(() => {\n
+                        const id = `editor-${index}`;\n
+                        const element = document.getElementById(id);\n
+\n
+                        if (!element || element.classList.contains('ql-container')) return;\n
+\n
+                        var quill = new Quill(`#${id}`, {\n
+                            theme: 'snow',\n
+                            placeholder: 'Tulis konten artikel di sini...',\n
+                            modules: {\n
+                                toolbar: [\n
+                                    ['bold', 'italic', 'underline'],\n
+                                    [{\n
+                                        'list': 'ordered'\n
+                                    }, {\n
+                                        'list': 'bullet'\n
+                                    }],\n
+                                    ['link', 'clean']\n
+                                ]\n
+                            }\n
+                        });\n
+\n
+                        if (this.blocks[index] && this.blocks[index].content) {\n
+                            quill.root.innerHTML = this.blocks[index].content;\n
+                        }\n
+\n
+                        quill.on('text-change', () => {\n
+                            if (this.blocks[index]) {\n
+                                this.blocks[index].content = quill.root.innerHTML;\n
+                            }\n
+                        });\n
+                    });\n
+                },\n
+\n
+                handleImageUpload(event, index) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        if (file.size > 5 * 1024 * 1024) {\n
+                            alert('Gambar terlalu besar (Max 5MB)');\n
+                            event.target.value = '';\n
+                            return;\n
+                        }\n
+\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.blocks[index].previewUrl = e.target.result;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removeImage(index) {\n
+                    this.blocks[index].previewUrl = null;\n
+                    this.blocks[index].media_path = null;\n
+                    setTimeout(() => {\n
+                        const inputs = document.querySelectorAll(`input[name="blocks[${index}][image]"]`);\n
+                        if (inputs.length > 0) inputs[0].value = '';\n
+                    }, 50);\n
+                }\n
+            }\n
+        }\n
+    </script>\n
+</body>\n
+\n
+</html>\n
+
+
+  Not to contain: xss-script
+
+  at tests\Feature\ArticleXssSanitizationTest.php:71
+     67▕     }
+     68▕ 
+     69▕     private function assertNoXss(string $html): void
+     70▕     {
+  ➜  71▕         $this->assertStringNotContainsString('xss-script', $html);
+     72▕         $this->assertStringNotContainsString('onerror', $html);
+     73▕         $this->assertStringNotContainsString('xss-onclick', $html);
+     74▕         $this->assertStringNotContainsString('javascript:', $html);
+     75▕         $this->assertStringNotContainsString('evil.example', $html);
+
+  1   tests\Feature\ArticleXssSanitizationTest.php:71
+  2   tests\Feature\ArticleXssSanitizationTest.php:84
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleXssSanitizationTest > admin article page does not render raw xss payload                
+  Expected: <!DOCTYPE html>\n
+<html lang="en">\n
+\n
+<head>\n
+    <meta charset="UTF-8">\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n
+    <title>Admin Tambah artikel</title>\n
+    <link rel="icon" href="http://localhost/favicon.ico" type="image/x-icon">\n
+    <link rel="preload" as="style" href="http://localhost/build/assets/app-DG8X0iaM.css" /><link rel="preload" as="style" href="http://localhost/build/assets/app-Bf4bJ6eu.css" /><link rel="modulepreload" as="script" href="http://localhost/build/assets/app-BeNSGlMI.js" /><link rel="stylesheet" href="http://localhost/build/assets/app-DG8X0iaM.css" /><link rel="stylesheet" href="http://localhost/build/assets/app-Bf4bJ6eu.css" /><script type="module" src="http://localhost/build/assets/app-BeNSGlMI.js"></script>    <link rel="preconnect" href="https://fonts.googleapis.com">\n
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">\n
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">\n
+    <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>\n
+</head>\n
+\n
+<body class="bg-gray-100 admin" x-data="{\n
+    sidebarOpen: false,\n
+    isDesktop: window.innerWidth >= 768,\n
+    showModal: false,\n
+    showModal: false,\n
+    modalUrl: '',\n
+    modalMethod: 'POST',\n
+    modalTitle: '',\n
+    modalMessage: '',\n
+    modalType: '',\n
+    modalButtonText: '',\n
+    confirmAction(url, method, title, message, type, btnText) {\n
+        this.modalUrl = url;\n
+        this.modalMethod = method;\n
+        this.modalTitle = title;\n
+        this.modalMessage = message;\n
+        this.modalType = type;\n
+        this.modalButtonText = btnText;\n
+        this.showModal = true;\n
+    }\n
+}" @resize.window="isDesktop = window.innerWidth >= 768">\n
+\n
+    <header\n
+        class="fixed top-0 left-0 right-0 h-20\n
+               bg-white shadow-md shadow-gray-200\n
+               z-30 flex items-center px-6 print:hidden">\n
+        <div class="flex justify-between items-center w-full">\n
+            <h1 class="text-lg md:text-2xl font-bold text-black">\n
+                FocusToday\n
+            </h1>\n
+            <div class="flex items-center gap-4">\n
+                <span class="text-gray-700 font-medium hidden md:inline-block">\n
+                    Welcome, <strong>Mafalda Langosh MD</strong>\n
+                </span>\n
+\n
+                <img class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center"\n
+                    src="https://ui-avatars.com/api/?name=Mafalda+Langosh+MD&amp;color=7F9CF5&amp;background=EBF4FF" alt="Mafalda Langosh MD" />\n
+\n
+                <button @click="sidebarOpen = !sidebarOpen" aria-expanded="true" aria-haspopup="true"\n
+                    class="w-5 h-5 text-gray-600 md:hidden">\n
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 4H21V6H3V4ZM7 19H21V21H7V19ZM3 14H21V16H3V14ZM7 9H21V11H7V9Z"/></svg>                </button>\n
+            </div>\n
+        </div>\n
+    </header>\n
+\n
+    <main class="block md:flex pt-20 min-h-screen md:h-screen md:overflow-hidden">\n
+        <aside x-show="sidebarOpen || isDesktop" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0"\n
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0"\n
+            x-transition:leave-end="-translate-x-full"\n
+            class="fixed left-0 top-20\n
+            w-60 h-[calc(100vh-80px)]\n
+            bg-white shadow-md shadow-gray-200\n
+            flex flex-col z-20 print:hidden">\n
+            <nav class="mt-6">\n
+                <ul>\n
+                    <li class="mb-2 mr-8">\n
+                        <a href="/dashboard"\n
+                            class=" block py-2 pl-6 rounded-tr-xl rounded-br-xl\n
+                                   hover:bg-blue-500/75 hover:text-white transition items-center">\n
+                            <svg class="w-5 h-5 inline-block mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M14 21C13.4477 21 13 20.5523 13 20V12C13 11.4477 13.4477 11 14 11H20C20.5523 11 21 11.4477 21 12V20C21 20.5523 20.5523 21 20 21H14ZM4 13C3.44772 13 3 12.5523 3 12V4C3 3.44772 3.44772 3 4 3H10C10.5523 3 11 3.44772 11 4V12C11 12.5523 10.5523 13 10 13H4ZM9 11V5H5V11H9ZM4 21C3.44772 21 3 20.5523 3 20V16C3 15.4477 3.44772 15 4 15H10C10.5523 15 11 15.4477 11 16V20C11 20.5523 10.5523 21 10 21H4ZM5 19H9V17H5V19ZM15 19H19V13H15V19ZM13 4C13 3.44772 13.4477 3 14 3H20C20.5523 3 21 3.44772 21 4V8C21 8.55228 20.5523 9 20 9H14C13.4477 9 13 8.55228 13 8V4ZM15 5V7H19V5H15Z"/></svg>                            Dashboard\n
+                        </a>\n
+                    </li>\n
+                                        <li class="mb-2 mr-8" x-data="{ open: true }">\n
+                        <button @click="open = !open"\n
+                            class="bg-blue-500 text-white\n
+                                flex w-full items-center justify-between py-2 pl-6 pr-4 rounded-tr-xl rounded-br-xl\n
+                                hover:bg-blue-500/75 hover:text-white transition cursor-pointer">\n
+                            <span class="font-medium">\n
+                                <svg class="w-5 h-5 inline-block mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 22H5C3.34315 22 2 20.6569 2 19V3C2 2.44772 2.44772 2 3 2H17C17.5523 2 18 2.44772 18 3V15H22V19C22 20.6569 20.6569 22 19 22ZM18 17V19C18 19.5523 18.4477 20 19 20C19.5523 20 20 19.5523 20 19V17H18ZM16 20V4H4V19C4 19.5523 4.44772 20 5 20H16ZM6 7H14V9H6V7ZM6 11H14V13H6V11ZM6 15H11V17H6V15Z"/></svg>                                Articles\n
+                            </span>\n
+                            <svg x-bind:class="!open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 8.36853L20.9679 13.1162L20.0321 14.8838L12 10.6315L3.96789 14.8838L3.03211 13.1162L12 8.36853Z"/></svg>                        </button>\n
+                        <ul x-show="open" x-transition:enter="transition ease-out duration-200"\n
+                            x-transition:enter-start="opacity-0 -translate-y-2"\n
+                            x-transition:enter-end="opacity-100 translate-y-0"\n
+                            x-transition:leave="transition ease-in duration-150"\n
+                            x-transition:leave-start="opacity-100 translate-y-0"\n
+                            x-transition:leave-end="opacity-0 -translate-y-2" class="mt-2 space-y-1">\n
+                            <li>\n
+                                <a href="/dashboard/artikel"\n
+                                    class="text-gray-600\n
+                                    block py-2 pl-12 rounded-tr-xl rounded-br-xl hover:text-blue-500 transition text-sm">\n
+                                    All Articles\n
+                                </a>\n
+                            </li>\n
+                            <li>\n
+                                <a href="/dashboard/artikel?status=archived"\n
+                                    class="text-gray-600\n
+                                    block py-2 pl-12 rounded-tr-xl rounded-br-xl hover:text-blue-500 transition text-sm">\n
+                                    Archived\n
+                                </a>\n
+                            </li>\n
+                            <li>\n
+                                <a href="/dashboard/artikel?status=published"\n
+                                    class="text-gray-600\n
+                                    block py-2 pl-12 rounded-tr-xl rounded-br-xl hover:text-blue-500 transition text-sm">\n
+                                    Published\n
+                                </a>\n
+                            </li>\n
+                        </ul>\n
+                    </li>\n
+                    <li class="mb-2 mr-8">\n
+                        <a href="/dashboard/kategori"\n
+                            class=" block py-2 pl-6 rounded-tr-xl rounded-br-xl\n
+                                   hover:bg-blue-500/75 hover:text-white transition">\n
+                            <svg class="w-5 h-5 inline-block mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5 2H19C19.5523 2 20 2.44772 20 3V22.1433C20 22.4194 19.7761 22.6434 19.5 22.6434C19.4061 22.6434 19.314 22.6168 19.2344 22.5669L12 18.0313L4.76559 22.5669C4.53163 22.7136 4.22306 22.6429 4.07637 22.4089C4.02647 22.3293 4 22.2373 4 22.1433V3C4 2.44772 4.44772 2 5 2ZM18 4H6V19.4324L12 15.6707L18 19.4324V4Z"/></svg>                            Categories\n
+                        </a>\n
+                    </li>\n
+                    <li class="mb-2 mr-8">\n
+                        <a href="/dashboard/tag"\n
+                            class=" block py-2 pl-6 rounded-tr-xl rounded-br-xl\n
+                                   hover:bg-blue-500/75 hover:text-white transition">\n
+                            <svg class="w-5 h-5 inline-block mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10.9042 2.10025L20.8037 3.51446L22.2179 13.414L13.0255 22.6063C12.635 22.9969 12.0019 22.9969 11.6113 22.6063L1.71184 12.7069C1.32131 12.3163 1.32131 11.6832 1.71184 11.2926L10.9042 2.10025ZM11.6113 4.22157L3.83316 11.9997L12.3184 20.485L20.0966 12.7069L19.036 5.28223L11.6113 4.22157ZM13.7327 10.5855C12.9516 9.80448 12.9516 8.53815 13.7327 7.7571C14.5137 6.97606 15.78 6.97606 16.5611 7.7571C17.3421 8.53815 17.3421 9.80448 16.5611 10.5855C15.78 11.3666 14.5137 11.3666 13.7327 10.5855Z"/></svg>                            Tags\n
+                        </a>\n
+                    </li>\n
+                    <li class="mb-2 mr-8">\n
+                        <a href="/dashboard/user"\n
+                            class=" block py-2 pl-6 rounded-tr-xl rounded-br-xl\n
+                                   hover:bg-blue-500/75 hover:text-white transition">\n
+                            <svg class="w-5 h-5 inline-block mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 22C4 17.5817 7.58172 14 12 14C16.4183 14 20 17.5817 20 22H18C18 18.6863 15.3137 16 12 16C8.68629 16 6 18.6863 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"/></svg>                            Users\n
+                        </a>\n
+                    </li>\n
+                </ul>\n
+            </nav>\n
+            <div class="flex flex-col justify-end h-full px-3 py-4">\n
+                <div class="flex-1">\n
+                    <a href="/"\n
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors\n
+                  bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-gray-900">\n
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 21H5C4.44772 21 4 20.5523 4 20V11L1 11L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11L20 11V20C20 20.5523 19.5523 21 19 21ZM6 19H18V9.15745L12 3.7029L6 9.15745V19Z"/></svg>                        Home\n
+                    </a>\n
+                </div>\n
+\n
+                <div class="mt-auto">\n
+                    <button\n
+                        @click="confirmAction(\n
+                        'http://localhost/logout', \n
+                        'POST', \n
+                        'Yakin ingin keluar?', \n
+                        'Sesi Anda akan diakhiri dan Anda harus login ulang.', \n
+                        'warning', \n
+                        'Ya, Keluar'\n
+                    )"\n
+                        class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-colors shadow-sm\n
+                   bg-red-600 text-white hover:bg-red-700 focus:ring-2 focus:ring-red-500 focus:ring-offset-1">\n
+\n
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 18H6V20H18V4H6V6H4V3C4 2.44772 4.44772 2 5 2H19C19.5523 2 20 2.44772 20 3V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V18ZM6 11H13V13H6V16L1 12L6 8V11Z"/></svg>\n
+                        <span>Sign Out</span>\n
+                    </button>\n
+                </div>\n
+\n
+            </div>\n
+        </aside>\n
+\n
+        <section\n
+            class="ml-0 md:ml-60 w-full p-6 bg-[#f9fbfc]\n
+                   md:overflow-y-auto md:overflow-x-hidden h-full">\n
+\n
+            <div class="">\n
+        <h1 class="text-3xl font-bold mb-3">Add Article</h1>\n
+\n
+        <nav class="text-sm text-gray-500" aria-label="Breadcrumb">\n
+    <ol class="flex items-center">\n
+        <li></li>\n
+                    <li class="flex items-center">\n
+                                                            <a href="/dashboard" class="hover:text-blue-600 font-medium flex items-center gap-1">\n
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 21H5C4.44772 21 4 20.5523 4 20V11L1 11L11.3273 1.6115C11.7087 1.26475 12.2913 1.26475 12.6727 1.6115L23 11L20 11V20C20 20.5523 19.5523 21 19 21ZM6 19H18V9.15745L12 3.7029L6 9.15745V19Z"/></svg>                            Dashboard\n
+                        </a>\n
+                        <span class="ml-1.5">/</span>\n
+                                                </li>\n
+                    <li class="flex items-center">\n
+                                                            <a href="/dashboard/artikel" class="hover:text-blue-600 font-medium ml-1.5">\n
+                            Articles\n
+                        </a>\n
+                        <span class="ml-1.5">/</span>\n
+                                                </li>\n
+                    <li class="flex items-center">\n
+                                                            <span class="text-gray-800 font-semibold ml-1.5">\n
+                            Detail Article\n
+                        </span>\n
+                                                </li>\n
+            </ol>\n
+</nav>\n
+\n
+        <div class="bg-white rounded-lg shadow-md w-full p-6 mt-6">\n
+            <h2 class="text-2xl font-semibold mb-2">Judul artikel-6b24f0ed14285</h2>\n
+            <span class="text-md text-gray-600 italic mb-2">Category: Teknologi</span>\n
+            <p class="text-gray-600 mb-2">By: Dalton McGlynn | Category: Teknologi |\n
+                Published at: 18 Dec 2026 - 15:38</p>\n
+                        <img class="rounded-md shadow-xs w-[65%] object-cover mx-auto mb-4" src="https://via.placeholder.com/400x200?text=No+Image"\n
+                alt="Judul artikel-6b24f0ed14285" />\n
+            <div class="prose max-w-none text-gray-800 leading-relaxed">\n
+                                                            <div class="mb-4">\n
+                            <p>Halo <strong>dunia</strong></p><script>alert("xss-script")</script><img src="x" onerror="alert('xss-onerror')"><p onclick="alert('xss-onclick')">klik</p><a href="javascript:alert('xss-href')">tautan jahat</a><iframe src="https://evil.example"></iframe>\n
+                        </div>\n
+                                                </div>\n
+            <div class="border-t border-gray-200 pt-8 mt-4">\n
+                <h3 class="text-xl font-bold text-gray-900 mb-6">Komentar</h3>\n
+\n
+                <form action="http://localhost/dashboard/comments" method="POST"\n
+                    class="bg-gray-50 p-4 rounded-lg mb-6">\n
+                    <input type="hidden" name="_token" value="UgV54SBEj5cLQvM8oGUud1giIMvb4Ys0yO1aqwl5" autocomplete="off">                    <input type="hidden" name="article_id" value="1">\n
+                    <textarea\n
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"\n
+                        rows="3" placeholder="Tulis Komentar" name="content"></textarea>\n
+                    <div class="flex justify-end mt-3">\n
+                        <button type="submit"\n
+                            class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">\n
+                            Kirim\n
+                        </button>\n
+                    </div>\n
+                </form>\n
+\n
+                                    <div class="text-center py-12">\n
+                        <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-200 rounded-full mb-4">\n
+                            <svg class="w-10 h-10 text-gray-400" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10 3H14C18.4183 3 22 6.58172 22 11C22 15.4183 18.4183 19 14 19V22.5C9 20.5 2 17.5 2 11C2 6.58172 5.58172 3 10 3ZM12 17H14C17.3137 17 20 14.3137 20 11C20 7.68629 17.3137 5 14 5H10C6.68629 5 4 7.68629 4 11C4 14.61 6.46208 16.9656 12 19.4798V17Z"/></svg>                        </div>\n
+                        <h4 class="text-lg font-semibold text-gray-700 mb-2">Belum ada komentar</h4>\n
+                        <p class="text-sm text-gray-500">Jadilah yang pertama berkomentar di sini</p>\n
+                    </div>\n
+                            </div>\n
+        </div>\n
+\n
+        </section>\n
+        <template x-teleport="body">\n
+    <div x-show="showModal" style="display: none" x-transition:enter="transition ease-out duration-300"\n
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"\n
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"\n
+        x-transition:leave-end="opacity-0"\n
+        class="fixed inset-0 bg-black/50 z-[77777] flex items-center justify-center p-4">\n
+\n
+        <div @click.outside="showModal = false" x-show="showModal" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"\n
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100"\n
+            x-transition:leave-end="opacity-0 scale-90"\n
+            class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">\n
+\n
+            <div class="flex items-center justify-center w-12 h-12 mx-auto rounded-full mb-4 transition-colors duration-300"\n
+                :class="{\n
+                    'bg-red-100 text-red-600': modalType === 'danger',\n
+                    'bg-yellow-100 text-yellow-600': modalType === 'warning',\n
+                    'bg-green-100 text-green-600': modalType === 'success'\n
+                }">\n
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">\n
+                    </path>\n
+                </svg>\n
+            </div>\n
+\n
+            <div class="text-center">\n
+                <h3 class="text-lg font-bold text-gray-900" x-text="modalTitle"></h3>\n
+                <p class="text-sm text-gray-500 mt-2">\n
+                    <span x-text="modalMessage"></span>\n
+                </p>\n
+            </div>\n
+\n
+            <div class="mt-6 flex justify-center gap-3">\n
+                <button @click="showModal = false" type="button"\n
+                    class="px-4 py-2 bg-gray-200 text-gray-800 text-base font-medium rounded-md hover:bg-gray-300 transition cursor-pointer">\n
+                    Batal\n
+                </button>\n
+\n
+                <form :action="modalUrl" method="POST">\n
+                    <input type="hidden" name="_token" value="UgV54SBEj5cLQvM8oGUud1giIMvb4Ys0yO1aqwl5" autocomplete="off">\n
+                    <input type="hidden" name="_method" :value="modalMethod">\n
+\n
+                    <button type="submit"\n
+                        class="px-4 py-2 text-white text-base font-medium rounded-md transition cursor-pointer"\n
+                        :class="{\n
+                            'bg-red-600 hover:bg-red-700': modalType === 'danger',\n
+                            'bg-yellow-500 hover:bg-yellow-600': modalType === 'warning',\n
+                            'bg-green-600 hover:bg-green-700': modalType === 'success'\n
+                        }"\n
+                        x-text="modalButtonText">\n
+                    </button>\n
+                </form>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</template>\n
+    </main>\n
+\n
+    <template x-teleport="body">\n
+    <div x-show="showModal" style="display: none" x-transition:enter="transition ease-out duration-300"\n
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"\n
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"\n
+        x-transition:leave-end="opacity-0"\n
+        class="fixed inset-0 bg-black/50 z-[77777] flex items-center justify-center p-4">\n
+\n
+        <div @click.outside="showModal = false" x-show="showModal" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"\n
+            x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100"\n
+            x-transition:leave-end="opacity-0 scale-90"\n
+            class="bg-white rounded-lg shadow-xl w-full max-w-md p-6 relative">\n
+\n
+            <div class="flex items-center justify-center w-12 h-12 mx-auto rounded-full mb-4 transition-colors duration-300"\n
+                :class="{\n
+                    'bg-red-100 text-red-600': modalType === 'danger',\n
+                    'bg-yellow-100 text-yellow-600': modalType === 'warning',\n
+                    'bg-green-100 text-green-600': modalType === 'success'\n
+                }">\n
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">\n
+                    </path>\n
+                </svg>\n
+            </div>\n
+\n
+            <div class="text-center">\n
+                <h3 class="text-lg font-bold text-gray-900" x-text="modalTitle"></h3>\n
+                <p class="text-sm text-gray-500 mt-2">\n
+                    <span x-text="modalMessage"></span>\n
+                </p>\n
+            </div>\n
+\n
+            <div class="mt-6 flex justify-center gap-3">\n
+                <button @click="showModal = false" type="button"\n
+                    class="px-4 py-2 bg-gray-200 text-gray-800 text-base font-medium rounded-md hover:bg-gray-300 transition cursor-pointer">\n
+                    Batal\n
+                </button>\n
+\n
+                <form :action="modalUrl" method="POST">\n
+                    <input type="hidden" name="_token" value="UgV54SBEj5cLQvM8oGUud1giIMvb4Ys0yO1aqwl5" autocomplete="off">\n
+                    <input type="hidden" name="_method" :value="modalMethod">\n
+\n
+                    <button type="submit"\n
+                        class="px-4 py-2 text-white text-base font-medium rounded-md transition cursor-pointer"\n
+                        :class="{\n
+                            'bg-red-600 hover:bg-red-700': modalType === 'danger',\n
+                            'bg-yellow-500 hover:bg-yellow-600': modalType === 'warning',\n
+                            'bg-green-600 hover:bg-green-700': modalType === 'success'\n
+                        }"\n
+                        x-text="modalButtonText">\n
+                    </button>\n
+                </form>\n
+            </div>\n
+        </div>\n
+    </div>\n
+</template>\n
+\n
+    <div x-data="{\n
+    toasts: [],\n
+    add(message, type = 'success') {\n
+        const id = Date.now();\n
+        const duration = 3000;\n
+\n
+        this.toasts.push({\n
+            id: id,\n
+            message: message,\n
+            type: type || 'success',\n
+            show: true,\n
+            percent: 100\n
+        });\n
+\n
+        setTimeout(() => {\n
+            this.remove(id);\n
+        }, duration + 300);\n
+    },\n
+    remove(id) {\n
+        const index = this.toasts.findIndex(t => t.id === id);\n
+        if (index > -1) {\n
+            this.toasts[index].show = false;\n
+            setTimeout(() => {\n
+                this.toasts = this.toasts.filter(t => t.id !== id);\n
+            }, 300);\n
+        }\n
+    },\n
+    initToast() {\n
+        \n
+        \n
+        \n
+            }\n
+}" x-init="initToast()" @notify.window="add($event.detail.message, $event.detail.type)"\n
+    class="fixed top-4 right-0 md:right-4 z-[10001] flex flex-col gap-2 w-full md:w-[400px] px-4 md:px-0 pointer-events-none">\n
+\n
+    <template x-for="toast in toasts" :key="toast.id">\n
+        <div x-show="toast.show" x-transition:enter="transition ease-out duration-300"\n
+            x-transition:enter-start="translate-x-full opacity-0" x-transition:enter-end="translate-x-0 opacity-100"\n
+            x-transition:leave="transition ease-in duration-300" x-transition:leave-start="translate-x-0 opacity-100"\n
+            x-transition:leave-end="translate-x-full opacity-0"\n
+            class="pointer-events-auto relative overflow-hidden w-full bg-white rounded-lg shadow-lg border-l-4"\n
+            :class="{\n
+                'border-green-500': toast.type === 'success',\n
+                'border-red-500': toast.type === 'error',\n
+                'border-blue-500': toast.type === 'info',\n
+                'border-yellow-500': toast.type === 'warning'\n
+            }">\n
+\n
+            <div class="p-4 flex items-start gap-3">\n
+                <div class="flex-shrink-0">\n
+                    <template x-if="toast.type === 'success'">\n
+                        <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7">\n
+                            </path>\n
+                        </svg>\n
+                    </template>\n
+                    <template x-if="toast.type === 'error'">\n
+                        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                                d="M6 18L18 6M6 6l12 12"></path>\n
+                        </svg>\n
+                    </template>\n
+                    <template x-if="toast.type === 'info'">\n
+                        <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"\n
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>\n
+                        </svg>\n
+                    </template>\n
+                </div>\n
+\n
+                <div class="flex-1 pt-0.5">\n
+                    <p class="text-sm font-medium text-gray-900" x-text="toast.message"></p>\n
+                </div>\n
+\n
+                <button @click="remove(toast.id)" class="text-gray-400 hover:text-gray-600 transition">\n
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">\n
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">\n
+                        </path>\n
+                    </svg>\n
+                </button>\n
+            </div>\n
+\n
+            <div x-data="{ width: 100 }" x-init="setTimeout(() => { width = 0 }, 100)"\n
+                class="h-1 absolute bottom-0 left-0 transition-all ease-linear duration-[3000ms]"\n
+                :style="`width: ${width}%`"\n
+                :class="{\n
+                    'bg-green-500': toast.type === 'success',\n
+                    'bg-red-500': toast.type === 'error',\n
+                    'bg-blue-500': toast.type === 'info',\n
+                    'bg-yellow-500': toast.type === 'warning'\n
+                }">\n
+            </div>\n
+        </div>\n
+    </template>\n
+</div>\n
+\n
+    <script>\n
+        document.addEventListener('alpine:init', () => {\n
+            Alpine.data('simpleImageUpload', () => ({\n
+                photoName: null,\n
+                photoPreview: null,\n
+\n
+                updatePreview() {\n
+                    const file = this.$refs.photo.files[0];\n
+                    if (!file) return;\n
+\n
+                    this.photoName = file.name;\n
+                    const reader = new FileReader();\n
+                    reader.onload = (e) => {\n
+                        this.photoPreview = e.target.result;\n
+                    };\n
+                    reader.readAsDataURL(file);\n
+                }\n
+            }));\n
+        });\n
+\n
+        window.thumbnailPreview = function(existingUrl = '') {\n
+            return {\n
+                previewUrl: existingUrl,\n
+\n
+                updatePreview(event) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        if (file.size > 2 * 1024 * 1024) {\n
+                            alert('Ukuran file terlalu besar! Maksimal 2MB.');\n
+                            event.target.value = '';\n
+                            return;\n
+                        }\n
+\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.previewUrl = e.target.result;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removePreview() {\n
+                    this.previewUrl = '';\n
+                    const input = document.getElementById('thumbnail-input');\n
+                    if (input) input.value = '';\n
+                }\n
+            }\n
+        }\n
+\n
+        window.avatarPreview = function(existingUrl, defaultUrl) {\n
+            return {\n
+                previewUrl: existingUrl,\n
+                defaultUrl: defaultUrl,\n
+                isDelete: false,\n
+\n
+                updatePreview(event) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.previewUrl = e.target.result;\n
+                            this.isDelete = false;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removePreview() {\n
+                    this.previewUrl = this.defaultUrl;\n
+                    this.isDelete = true;\n
+                    const input = document.getElementById('avatar-input');\n
+                    if (input) input.value = '';\n
+                },\n
+\n
+                hasImage() {\n
+                    return this.previewUrl !== this.defaultUrl;\n
+                }\n
+            }\n
+        }\n
+\n
+        window.articleBlocks = function(initialBlocks = []) {\n
+            return {\n
+                blocks: Array.isArray(initialBlocks) ? initialBlocks : [],\n
+\n
+                getImageUrl(path) {\n
+                    if (!path) return '';\n
+                    if (path.startsWith('http') || path.startsWith('data:')) {\n
+                        return path;\n
+                    }\n
+                    return '/storage/' + path;\n
+                },\n
+\n
+                addText() {\n
+                    this.blocks.push({\n
+                        type: 'text',\n
+                        content: ''\n
+                    });\n
+                },\n
+\n
+                addImage() {\n
+                    this.blocks.push({\n
+                        type: 'image',\n
+                        content: '',\n
+                        media_path: null,\n
+                        previewUrl: null\n
+                    });\n
+                },\n
+\n
+                removeBlock(index) {\n
+                    this.blocks.splice(index, 1);\n
+                },\n
+\n
+                initEditor(index) {\n
+                    if (typeof Quill === 'undefined') {\n
+                        console.error('Quill JS belum di-load!');\n
+                        return;\n
+                    }\n
+\n
+                    this.$nextTick(() => {\n
+                        const id = `editor-${index}`;\n
+                        const element = document.getElementById(id);\n
+\n
+                        if (!element || element.classList.contains('ql-container')) return;\n
+\n
+                        var quill = new Quill(`#${id}`, {\n
+                            theme: 'snow',\n
+                            placeholder: 'Tulis konten artikel di sini...',\n
+                            modules: {\n
+                                toolbar: [\n
+                                    ['bold', 'italic', 'underline'],\n
+                                    [{\n
+                                        'list': 'ordered'\n
+                                    }, {\n
+                                        'list': 'bullet'\n
+                                    }],\n
+                                    ['link', 'clean']\n
+                                ]\n
+                            }\n
+                        });\n
+\n
+                        if (this.blocks[index] && this.blocks[index].content) {\n
+                            quill.root.innerHTML = this.blocks[index].content;\n
+                        }\n
+\n
+                        quill.on('text-change', () => {\n
+                            if (this.blocks[index]) {\n
+                                this.blocks[index].content = quill.root.innerHTML;\n
+                            }\n
+                        });\n
+                    });\n
+                },\n
+\n
+                handleImageUpload(event, index) {\n
+                    const file = event.target.files[0];\n
+                    if (file) {\n
+                        if (file.size > 5 * 1024 * 1024) {\n
+                            alert('Gambar terlalu besar (Max 5MB)');\n
+                            event.target.value = '';\n
+                            return;\n
+                        }\n
+\n
+                        const reader = new FileReader();\n
+                        reader.onload = (e) => {\n
+                            this.blocks[index].previewUrl = e.target.result;\n
+                        };\n
+                        reader.readAsDataURL(file);\n
+                    }\n
+                },\n
+\n
+                removeImage(index) {\n
+                    this.blocks[index].previewUrl = null;\n
+                    this.blocks[index].media_path = null;\n
+                    setTimeout(() => {\n
+                        const inputs = document.querySelectorAll(`input[name="blocks[${index}][image]"]`);\n
+                        if (inputs.length > 0) inputs[0].value = '';\n
+                    }, 50);\n
+                }\n
+            }\n
+        }\n
+    </script>\n
+</body>\n
+\n
+</html>\n
+
+
+  Not to contain: xss-script
+
+  at tests\Feature\ArticleXssSanitizationTest.php:71
+     67▕     }
+     68▕ 
+     69▕     private function assertNoXss(string $html): void
+     70▕     {
+  ➜  71▕         $this->assertStringNotContainsString('xss-script', $html);
+     72▕         $this->assertStringNotContainsString('onerror', $html);
+     73▕         $this->assertStringNotContainsString('xss-onclick', $html);
+     74▕         $this->assertStringNotContainsString('javascript:', $html);
+     75▕         $this->assertStringNotContainsString('evil.example', $html);
+
+  1   tests\Feature\ArticleXssSanitizationTest.php:71
+  2   tests\Feature\ArticleXssSanitizationTest.php:97
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleXssSanitizationTest > content is sanitized before saving from user article form         
+  Expected: <p>Halo <strong>dunia</strong></p><script>alert("xss-script")</script><img src="x" onerror="alert('xss-onerror')"><p onclick="alert('xss-onclick')">klik</p><a href="javascript:alert('xss-href')">tautan jahat</a><iframe src="https://evil.example"></iframe>
+
+  Not to contain: xss-script
+
+  at tests\Feature\ArticleXssSanitizationTest.php:71
+     67▕     }
+     68▕ 
+     69▕     private function assertNoXss(string $html): void
+     70▕     {
+  ➜  71▕         $this->assertStringNotContainsString('xss-script', $html);
+     72▕         $this->assertStringNotContainsString('onerror', $html);
+     73▕         $this->assertStringNotContainsString('xss-onclick', $html);
+     74▕         $this->assertStringNotContainsString('javascript:', $html);
+     75▕         $this->assertStringNotContainsString('evil.example', $html);
+
+  1   tests\Feature\ArticleXssSanitizationTest.php:71
+  2   tests\Feature\ArticleXssSanitizationTest.php:112
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ArticleXssSanitizationTest > content is sanitized before saving from admin form                
+  Expected: <p>Halo <strong>dunia</strong></p><script>alert("xss-script")</script><img src="x" onerror="alert('xss-onerror')"><p onclick="alert('xss-onclick')">klik</p><a href="javascript:alert('xss-href')">tautan jahat</a><iframe src="https://evil.example"></iframe>
+
+  Not to contain: xss-script
+
+  at tests\Feature\ArticleXssSanitizationTest.php:71
+     67▕     }
+     68▕ 
+     69▕     private function assertNoXss(string $html): void
+     70▕     {
+  ➜  71▕         $this->assertStringNotContainsString('xss-script', $html);
+     72▕         $this->assertStringNotContainsString('onerror', $html);
+     73▕         $this->assertStringNotContainsString('xss-onclick', $html);
+     74▕         $this->assertStringNotContainsString('javascript:', $html);
+     75▕         $this->assertStringNotContainsString('evil.example', $html);
+
+  1   tests\Feature\ArticleXssSanitizationTest.php:71
+  2   tests\Feature\ArticleXssSanitizationTest.php:125
+
+
+  Tests:    4 failed, 1 passed (14 assertions)
+  Duration: 5.32s
+
