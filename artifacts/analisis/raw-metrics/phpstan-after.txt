@@ -1,0 +1,31 @@
+ ------ -------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Auth\GoogleController.php                                      
+ ------ -------------------------------------------------------------------------------- 
+  32     Call to an undefined method Laravel\Socialite\Contracts\Provider::stateless().  
+         🪪  method.notFound                                                             
+ ------ -------------------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\HomeController.php                                                               
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  60     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  62     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  63     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+ ------ ---------------------------------------------------------------------------------------------------------- 
+
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  Line   Http\Controllers\Landing\VideoController.php                                                              
+ ------ ---------------------------------------------------------------------------------------------------------- 
+  14     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  32     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+  33     Called 'env' outside of the config directory which returns null when the config is cached, use 'config'.  
+         🪪  larastan.noEnvCallsOutsideOfConfig                                                                    
+ ------ ---------------------------------------------------------------------------------------------------------- 
+
+ [ERROR] Found 7 errors                                                                                                
+

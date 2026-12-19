@@ -3,17 +3,26 @@
 namespace App\Models;
 
 use App\Support\ArticleContentSanitizer;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
+/**
+ * Model blok konten (teks atau gambar) penyusun artikel.
+ */
 class ArticleBlock extends Model
 {
     use HasFactory;
 
     protected $fillable = ['article_id', 'type', 'content', 'media_path', 'position'];
 
-    public function article()
+    /**
+     * Artikel induk pemilik blok ini.
+     *
+     * @return BelongsTo<Article, $this>
+     */
+    public function article(): BelongsTo
     {
         return $this->belongsTo(Article::class);
     }
@@ -35,7 +44,10 @@ class ArticleBlock extends Model
         return ArticleContentSanitizer::clean($this->attributes['content'] ?? null);
     }
 
-    public function getMediaUrlAttribute()
+    /**
+     * URL publik media blok bertipe gambar.
+     */
+    public function getMediaUrlAttribute(): ?string
     {
         if ($this->type !== 'image') {
             return null;
@@ -50,7 +62,7 @@ class ArticleBlock extends Model
         }
 
         if (Storage::disk('public')->exists($this->media_path)) {
-            return asset('storage/' . $this->media_path);
+            return asset('storage/'.$this->media_path);
         }
 
         return 'https://via.placeholder.com/800x400?text=Image+Not+Found';

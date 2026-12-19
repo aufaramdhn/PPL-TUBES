@@ -171,15 +171,4 @@ class HomeController extends Controller
 
         return view('pages.search-result', compact('articles', 'keyword'));
     }
-
-    private function getArticlesByCategory($slug)
-    {
-        return Article::whereHas('category', function ($q) use ($slug) {
-            $q->where('slug', $slug);
-        })
-            ->published()
-            ->latest('published_at')
-            ->take(5)
-            ->get();
-    }
 }
