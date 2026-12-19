@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Auth\Events\Registered;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -93,7 +94,14 @@ class GoogleController extends Controller
             }
             return redirect('/profile')->with('success', 'Login Berhasil melalui Google!');
         } catch (\Exception $e) {
-            return redirect('/login')->with('error', 'Error: ' . $e->getMessage());
+            // Log the actual error for debugging
+            Log::error('Google OAuth callback failed', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            // Return user-friendly error message
+            return redirect('/login')->with('error', 'Terjadi kesalahan saat login dengan Google. Silakan coba lagi.');
         }
     }
 
