@@ -1,0 +1,124 @@
+
+   FAIL  Tests\Feature\RoleEscalationTest
+  ⨯ user cannot escalate to admin via profile update                                                             0.59s  
+  ⨯ editor cannot escalate to admin via profile update                                                           0.05s  
+  ✓ user can switch to editor                                                                                    0.03s  
+  ✓ editor can switch back to user                                                                               0.03s  
+  ✓ admin keeps admin role when updating profile                                                                 0.02s  
+  ⨯ admin cannot demote self via profile update                                                                  0.02s  
+  ⨯ user role cannot access article management                                                                   0.05s  
+  ✓ editor can access article management                                                                         0.05s  
+  ⨯ onboarding reader choice is stored as user role                                                              0.02s  
+  ⨯ onboarding rejects legacy viewer and admin roles                                                             0.02s  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > user cannot escalate to admin via profile update                          
+  Session is missing expected key [errors].
+Failed asserting that false is true.
+
+  at tests\Feature\RoleEscalationTest.php:38
+     34▕         $user = $this->makeUser('user');
+     35▕ 
+     36▕         $this->actingAs($user)
+     37▕             ->patch(route('profile.update'), $this->profilePayload($user, ['role' => 'admin']))
+  ➜  38▕             ->assertSessionHasErrors('role');
+     39▕ 
+     40▕         $this->assertSame('user', $user->fresh()->role);
+     41▕     }
+     42▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > editor cannot escalate to admin via profile update                        
+  Session is missing expected key [errors].
+Failed asserting that false is true.
+
+  at tests\Feature\RoleEscalationTest.php:49
+     45▕         $editor = $this->makeUser('editor');
+     46▕ 
+     47▕         $this->actingAs($editor)
+     48▕             ->patch(route('profile.update'), $this->profilePayload($editor, ['role' => 'admin']))
+  ➜  49▕             ->assertSessionHasErrors('role');
+     50▕ 
+     51▕         $this->assertSame('editor', $editor->fresh()->role);
+     52▕     }
+     53▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > admin cannot demote self via profile update                               
+  Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'admin'
++'user'
+
+  at tests\Feature\RoleEscalationTest.php:99
+     95▕ 
+     96▕         $this->actingAs($admin)
+     97▕             ->patch(route('profile.update'), $this->profilePayload($admin, ['role' => 'user']));
+     98▕ 
+  ➜  99▕         $this->assertSame('admin', $admin->fresh()->role);
+    100▕     }
+    101▕ 
+    102▕     public function test_user_role_cannot_access_article_management(): void
+    103▕     {
+
+  1   tests\Feature\RoleEscalationTest.php:99
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > user role cannot access article management                                
+  Expected response status code [403] but received 200.
+Failed asserting that 200 is identical to 403.
+
+  at tests\Feature\RoleEscalationTest.php:106
+    102▕     public function test_user_role_cannot_access_article_management(): void
+    103▕     {
+    104▕         $user = $this->makeUser('user');
+    105▕ 
+  ➜ 106▕         $this->actingAs($user)->get(route('profile.artikel.index'))->assertForbidden();
+    107▕         $this->actingAs($user)->get(route('profile.artikel.create'))->assertForbidden();
+    108▕         $this->actingAs($user)->post(route('profile.artikel.store'), [])->assertForbidden();
+    109▕     }
+    110▕
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > onboarding reader choice is stored as user role                           
+  Session has unexpected errors: 
+
+{
+    "default": [
+        "The selected role is invalid."
+    ]
+}
+Failed asserting that true is false.
+
+  at tests\Feature\RoleEscalationTest.php:125
+    121▕         $user = $this->makeUser('user', ['is_onboarded' => false]);
+    122▕ 
+    123▕         $this->actingAs($user)
+    124▕             ->post(route('onboarding.store'), ['role' => 'user'])
+  ➜ 125▕             ->assertSessionHasNoErrors()
+    126▕             ->assertRedirect(route('home'));
+    127▕ 
+    128▕         $user->refresh();
+    129▕         $this->assertSame('user', $user->role);
+
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\RoleEscalationTest > onboarding rejects legacy viewer and admin roles                          
+  Session is missing expected key [errors].
+Failed asserting that false is true.
+
+  at tests\Feature\RoleEscalationTest.php:140
+    136▕ 
+    137▕         foreach (['viewer', 'admin'] as $role) {
+    138▕             $this->actingAs($user)
+    139▕                 ->post(route('onboarding.store'), ['role' => $role])
+  ➜ 140▕                 ->assertSessionHasErrors('role');
+    141▕         }
+    142▕ 
+    143▕         $this->assertSame('user', $user->fresh()->role);
+    144▕         $this->assertFalse($user->fresh()->is_onboarded);
+
+
+  Tests:    6 failed, 4 passed (15 assertions)
+  Duration: 1.17s
+
