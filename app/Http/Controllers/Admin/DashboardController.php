@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\User;
+use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\Comment;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use App\Models\User;
 
 class DashboardController extends Controller
 {
@@ -22,7 +21,7 @@ class DashboardController extends Controller
 
         $totalComments = Comment::count();
 
-        $popularArticles = Article::orderBy('views', 'desc')->take(4)->get();
+        $popularArticles = Article::with('blocks')->orderBy('views', 'desc')->take(4)->get();
 
         return view('admin.dashboard.index', compact('recentArticles', 'totalArticles', 'totalViews', 'totalUsers', 'totalComments', 'popularArticles'));
     }

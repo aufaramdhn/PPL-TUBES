@@ -18,7 +18,7 @@ class UserArticleController extends Controller
     {
         $status = request('status', 'all');
 
-        $query = Article::with(['category', 'author'])
+        $query = Article::with(['category', 'author', 'blocks', 'tags'])
             ->where('user_id', Auth::id())
             ->latest();
 
@@ -33,20 +33,16 @@ class UserArticleController extends Controller
 
         $tags = Tag::all();
 
-        $articles_blocks = Article::with('blocks')->get();
-
         $categories = Category::all();
 
-        return view('pages.profile.artikel._artikel', compact('articles', 'status', 'tags', 'articles_blocks', 'categories'));
+        return view('pages.profile.artikel._artikel', compact('articles', 'status', 'tags', 'categories'));
     }
 
     public function show(Article $article)
     {
         $this->authorizeOwnership($article);
 
-        $article->load(['category', 'author', 'blocks', 'tags', 'comments'])
-            ->where('id', $article->id)
-            ->firstOrFail();
+        $article->load(['category', 'author', 'blocks', 'tags', 'comments.user']);
 
         // Pratinjau milik penulis: view detail-artikel membutuhkan variabel ini,
         // tetapi rekomendasi/artikel terkait tidak relevan untuk pratinjau.
