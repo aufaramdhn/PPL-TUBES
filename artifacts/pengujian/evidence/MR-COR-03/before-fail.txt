@@ -1,0 +1,14 @@
+branch: dev (baseline sebelum patch PR #17 / fix/MR-COR-03-stored-xss)
+suite:  tests/Feature/ArticleXssSanitizationTest.php
+date:   2026-12-20
+detail: Lihat log lengkap pada before-patch.txt (commit sudah di repo via PR #22)
+
+   FAIL  Tests\Feature\ArticleXssSanitizationTest
+  x public article page does not render raw xss payload
+  x admin article page does not render raw xss payload
+  x content is sanitized before saving from user article form
+  x content is sanitized before saving from admin form
+  v safe quill formatting is preserved
+
+  Tests:    4 failed, 1 passed (14 assertions)
+  Duration: 5.32s

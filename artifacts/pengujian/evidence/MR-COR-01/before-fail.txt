@@ -1,0 +1,19 @@
+branch: dev (baseline sebelum patch PR #14 / fix/MR-COR-01-role-escalation)
+suite:  tests/Feature/RoleEscalationTest.php
+date:   2026-12-20
+detail: Lihat log lengkap pada before-patch.txt (commit sudah di repo via PR #22)
+
+   FAIL  Tests\Feature\RoleEscalationTest
+  x user cannot escalate to admin via profile update
+  x editor cannot escalate to admin via profile update
+  v user can switch to editor
+  v editor can switch back to user
+  v admin keeps admin role when updating profile
+  x admin cannot demote self via profile update
+  x user role cannot access article management
+  v editor can access article management
+  x onboarding reader choice is stored as user role
+  x onboarding rejects legacy viewer and admin roles
+
+  Tests:    6 failed, 4 passed (15 assertions)
+  Duration: 1.17s

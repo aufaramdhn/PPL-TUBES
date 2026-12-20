@@ -1,0 +1,9 @@
+ PASS  Tests\Feature\ArticleXssSanitizationTest
+  ✓ public article page does not render raw xss payload                  2.26s
+  ✓ admin article page does not render raw xss payload                   0.28s
+  ✓ content is sanitized before saving from user article form            0.15s
+  ✓ content is sanitized before saving from admin form                   0.11s
+  ✓ safe quill formatting is preserved                                   0.13s
+
+  Tests:    5 passed (33 assertions)
+  Duration: 3.77s
