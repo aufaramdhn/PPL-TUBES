@@ -10,8 +10,8 @@ Folder ini menyimpan output mentah dan screenshot dari tools analisis kualitas k
 - `phpmetrics-before-valid.txt`, `phpmetrics-before-summary.json`, `phpmetrics-before-violations.xml` — Output PhpMetrics dengan `--exclude="Components"` (30 classes, 105 methods, 1,225 LOC, 7 Errors, 3 Warnings).
 - `phpmetrics-overview-before.png`, `phpmetrics-violations-before.png`, `phpmetrics-complexity-before.png` — Screenshot laporan visual HTML PhpMetrics kondisi awal.
 
-## Daftar Berkas *After* *(Sesudah `MR-PRF-02` di atas `dev` `4bffd3d`)*
-- `pint-after.txt` — Hasil `php vendor/bin/pint --test` (**0 parse error**; semua berkas `MR-PRF-02` PASS).
-- `phpstan-after.txt` — Output PHPStan/Larastan Level 5 penuh pada `app/` tanpa pengecualian (**7 errors**, seluruhnya pada kode `MR-ADP-01/02`; 0 error di kode Ariel/Alfi).
-- `phpmetrics-after.txt`, `phpmetrics-after-valid.txt`, `phpmetrics-after-summary.json`, `phpmetrics-after-violations.xml` — Output PhpMetrics penuh pada `app/` (`41` classes, `154` methods, `Avg CCN 4.71`, `0 Critical, 1 Error, 4 Warnings`).
-- `phpmetrics-overview-after.png`, `phpmetrics-violations-after.png`, `phpmetrics-complexity-after.png` — Screenshot laporan visual HTML PhpMetrics sesudah `MR-PRF-02`.
+## Daftar Berkas *After* *(Kondisi Final `v2.0-maintained` — Seluruh 10 MR Terintegrasi di `dev`)*
+- `pint-after.txt` — Hasil `php vendor/bin/pint --test` (**0 parse error**, **100% PASS di seluruh `app/`**; tersisa 21 berkas bawaan di luar `app/`).
+- `phpstan-after.txt` — Output PHPStan/Larastan Level 5 penuh pada `app/` tanpa pengecualian (**`[OK] No errors`** — **0 errors**, turun 100% dari 48 errors baseline).
+- `phpmetrics-after.txt`, `phpmetrics-after-valid.txt`, `phpmetrics-after-summary.json`, `phpmetrics-after-violations.xml` — Output PhpMetrics penuh pada `app/` (`44` classes, `171` methods, `1,863` LOC, `Avg CCN 4.70`, `Avg Relative System Complexity 49.07`, `0 Critical, 1 Error, 4 Warnings`).
+- `phpmetrics-overview-after.png`, `phpmetrics-violations-after.png`, `phpmetrics-complexity-after.png` — Screenshot laporan visual HTML PhpMetrics kondisi final `v2.0-maintained`.

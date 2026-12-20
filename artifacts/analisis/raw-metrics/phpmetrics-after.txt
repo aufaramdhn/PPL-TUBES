@@ -1,46 +1,46 @@
 
 Parsing all files...
 Executing system analyzes...LOC
-    Lines of code                               1668
-    Logical lines of code                       1344
-    Comment lines of code                       324
-    Average volume                              289.17
-    Average comment weight                      21.09
-    Average intelligent content                 21.09
-    Logical lines of code by class              32.78
-    Logical lines of code by method             8.73
+    Lines of code                               1863
+    Logical lines of code                       1472
+    Comment lines of code                       391
+    Average volume                              289.71
+    Average comment weight                      22.51
+    Average intelligent content                 22.51
+    Logical lines of code by class              33.45
+    Logical lines of code by method             8.61
 
 Object oriented programming
-    Classes                                     41
+    Classes                                     44
     Interface                                   0
-    Methods                                     154
-    Methods by class                            3.76
-    Lack of cohesion of methods                 2.68
+    Methods                                     171
+    Methods by class                            3.89
+    Lack of cohesion of methods                 2.66
     
 Coupling
-    Average afferent coupling                   1.05
-    Average efferent coupling                   3.56
+    Average afferent coupling                   1.07
+    Average efferent coupling                   3.57
     Average instability                         0.79
-    Depth of Inheritance Tree                   1.5
+    Depth of Inheritance Tree                   1.47
     
 Package
     Packages                                    12
-    Average classes per package                 3.42
+    Average classes per package                 3.67
     Average distance                            0.16
-    Average incoming class dependencies         2.17
-    Average outgoing class dependencies         6.25
+    Average incoming class dependencies         2.42
+    Average outgoing class dependencies         6.75
     Average incoming package dependencies       0.92
-    Average outgoing package dependencies       3.75
+    Average outgoing package dependencies       3.92
 
 Complexity
-    Average Cyclomatic complexity by class      4.71
-    Average Weighted method count by class      7.46
-    Average Relative system complexity          60.46
-    Average Difficulty                          4.03
+    Average Cyclomatic complexity by class      4.7
+    Average Weighted method count by class      7.55
+    Average Relative system complexity          49.07
+    Average Difficulty                          4.17
     
 Bugs
     Average bugs by class                       0.04
-    Average defects by class (Kan)              0.34
+    Average defects by class (Kan)              0.33
 
 Violations
     Critical                                    0
@@ -48,7 +48,7 @@ Violations
     Warning                                     4
     Information                                 0
 
-HTML report generated in "artifacts-ariel\metrics-after\phpmetrics/" directory
-XML report generated in "artifacts-ariel\metrics-after\phpmetrics-after-violations.xml".
+HTML report generated in "artifacts-ariel\metrics-final\phpmetrics/" directory
+XML report generated in "artifacts-ariel\metrics-final\phpmetrics-after-violations.xml".
 
 [32mDone[0m
