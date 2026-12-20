@@ -1,0 +1,19 @@
+branch: fix/MR-COR-02-article-idor
+commit: (HEAD setelah patch)
+suite:  tests/Feature/ArticleOwnershipTest.php
+date:   2026-12-19
+
+   PASS  Tests\Feature\ArticleOwnershipTest
+  ✓ editor cannot view other authors article in profile area                              2.63s
+  ✓ editor cannot open edit form of other authors article                                 0.16s
+  ✓ editor cannot update other authors article                                            0.13s
+  ✓ editor cannot delete other authors article                                            0.12s
+  ✓ editor cannot archive other authors article                                           0.12s
+  ✓ editor cannot restore other authors article                                           0.17s
+  ✓ owner can view edit and update own article                                            1.35s
+  ✓ owner archive clears published at like admin                                          0.14s
+  ✓ owner can restore and delete own article                                              0.13s
+  ✓ admin update preserves original author                                                0.13s
+
+  Tests:    10 passed (28 assertions)
+  Duration: 6.00s

@@ -1,0 +1,24 @@
+branch: dev (commit 8f901cd, baseline sebelum PR #13 / fix/MR-COR-04-draft-access-and-routes di-merge)
+suite:  php artisan test --no-ansi tests/Feature/PublicArticleAccessTest.php
+date:   2026-12-20
+
+   FAIL  Tests\Feature\PublicArticleAccessTest
+  v published article is accessible and increments views                                                         4.31s
+  x draft article returns 404 and does not increment views                                                       2.06s
+  x archived article returns 404 and does not increment views                                                    0.25s
+  x broken routes are removed                                                                                   23.22s
+  x google callback route does not use guest middleware                                                          0.16s
+
+Ringkasan kegagalan (stack trace dipangkas sesuai konvensi TEST_PLAN.md):
+  1. draft article returns 404 and does not increment views
+     Expected response status code [404] but received 200. (at tests\Feature\PublicArticleAccessTest.php:51)
+  2. archived article returns 404 and does not increment views
+     Expected response status code [404] but received 200. (at tests\Feature\PublicArticleAccessTest.php:61)
+  3. broken routes are removed
+     Expected response status code [404] but received 500.
+     Error: Call to undefined method App\Http\Controllers\Landing\DetailArtikelController::index() (at line 67)
+  4. google callback route does not use guest middleware
+     Failed asserting that an array does not contain 'guest'. (at tests\Feature\PublicArticleAccessTest.php:77)
+
+  Tests:    4 failed, 1 passed (7 assertions)
+  Duration: 30.75s

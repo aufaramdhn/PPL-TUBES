@@ -1,0 +1,19 @@
+branch: fix/MR-COR-01-role-escalation
+commit: (HEAD setelah patch)
+suite:  tests/Feature/RoleEscalationTest.php
+date:   2026-12-19
+
+   PASS  Tests\Feature\RoleEscalationTest
+  ✓ user cannot escalate to admin via profile update                                      1.86s
+  ✓ editor cannot escalate to admin via profile update                                    0.09s
+  ✓ user can switch to editor                                                             0.09s
+  ✓ editor can switch back to user                                                        0.08s
+  ✓ admin keeps admin role when updating profile                                          0.09s
+  ✓ admin cannot demote self via profile update                                           0.08s
+  ✓ user role cannot access article management                                            0.22s
+  ✓ editor can access article management                                                  0.23s
+  ✓ onboarding reader choice is stored as user role                                       0.09s
+  ✓ onboarding rejects legacy viewer and admin roles                                      0.09s
+
+  Tests:    10 passed (30 assertions)
+  Duration: 3.91s

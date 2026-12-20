@@ -1,0 +1,19 @@
+branch: dev (baseline sebelum patch PR #16 / fix/MR-COR-02-article-idor)
+suite:  tests/Feature/ArticleOwnershipTest.php
+date:   2026-12-20
+detail: Lihat log lengkap pada before-patch.txt (commit sudah di repo via PR #22)
+
+   FAIL  Tests\Feature\ArticleOwnershipTest
+  x editor cannot view other authors article in profile area
+  x editor cannot open edit form of other authors article
+  x editor cannot update other authors article
+  x editor cannot delete other authors article
+  x editor cannot archive other authors article
+  x editor cannot restore other authors article
+  x owner can view edit and update own article
+  x owner archive clears published at like admin
+  v owner can restore and delete own article
+  x admin update preserves original author
+
+  Tests:    9 failed, 1 passed (17 assertions)
+  Duration: 2.54s

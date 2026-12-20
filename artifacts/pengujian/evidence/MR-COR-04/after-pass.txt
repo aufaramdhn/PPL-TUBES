@@ -1,0 +1,9 @@
+ PASS  Tests\Feature\PublicArticleAccessTest
+  ✓ published article is accessible and increments views                2.36s
+  ✓ draft article returns 404 and does not increment views              0.09s
+  ✓ archived article returns 404 and does not increment views           0.05s
+  ✓ broken routes are removed                                           0.06s
+  ✓ google callback route does not use guest middleware                  0.05s
+
+  Tests:    5 passed (11 assertions)
+  Duration: 3.34s
