@@ -1,0 +1,28 @@
+Branch : dev (origin/dev @ 4bffd3d)
+Filter : tests/Feature/BookmarkTest.php (MR-PRF-03)
+
+Kondisi baseline: fitur bookmark belum ada di dev. Eksekusi Pest dengan file test
+BookmarkTest (diambil dari branch patch) menghasilkan 6 test gagal dengan penyebab:
+
+1. guest cannot access bookmark list or toggle bookmark
+   FAILED ... RouteNotFoundException: Route [profile.bookmark.index] not defined.
+2. unonboarded user is redirected to onboarding when accessing bookmarks
+   FAILED ... RouteNotFoundException: Route [profile.bookmark.index] not defined.
+3. authenticated onboarded user can toggle bookmark on published article
+   FAILED ... RouteNotFoundException: Route [profile.bookmark.toggle] not defined.
+4. user cannot bookmark a draft or archived article
+   FAILED ... RouteNotFoundException: Route [profile.bookmark.toggle] not defined.
+5. user only sees their own bookmarked published articles and can remove them
+   FAILED ... Error: Class "App\Models\Bookmark" not found (tests/Feature/BookmarkTest.php:95)
+6. article detail page reflects bookmark button state for authenticated user
+   FAILED ... assertion assertSee('Simpan Artikel') tidak terpenuhi pada halaman detail
+   artikel baseline (tombol bookmark belum ada).
+
+[QA] Diff HTML panjang dari assertion terakhir dipangkas dari output asli demi
+keterbacaan; angka dan penyebab kegagalan di atas diambil langsung dari output Pest
+hasil eksekusi di branch dev pada 19 Desember 2026.
+
+Tests:    6 failed (2 assertions)
+Duration: 2.56s
+
+Patch oleh Ariel pada branch feat/MR-PRF-03-article-bookmark, PR #20.

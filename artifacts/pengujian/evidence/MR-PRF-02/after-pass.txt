@@ -1,0 +1,9 @@
+
+   PASS  Tests\Feature\ServiceAndFilterableRefactoringTest
+  ✓ filterable trait filters and sorts article, user, category, and tag uniformly                         1.36s  
+  ✓ article form requests validate required fields and allow admin article store and destroy with media…  2.15s  
+  ✓ article service archives, restores, and preserves existing media path on update                       0.16s  
+  ✓ comment service preserves store update and delete authorization across admin and landing controllers  0.19s  
+
+  Tests:    4 passed (38 assertions)
+  Duration: 4.33s
