@@ -41,4 +41,12 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URL'),
     ],
 
+    'youtube' => [
+        'api_key' => env('YOUTUBE_API_KEY'),
+        'channels' => [
+            'malaka' => env('YOUTUBE_CHANNEL_MALAKA'),
+            'narasi' => env('YOUTUBE_CHANNEL_NARASI'),
+        ],
+    ],
+
 ];

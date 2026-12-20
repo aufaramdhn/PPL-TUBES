@@ -156,7 +156,7 @@ class Article extends Model
     public function getThumbnailUrlAttribute(): string
     {
         if (empty($this->thumbnail)) {
-            return 'https://via.placeholder.com/400x200?text=No+Image';
+            return asset('images/placeholders/no-image-400x200.svg');
         }
 
         if (str_starts_with($this->thumbnail, 'http')) {
@@ -167,6 +167,6 @@ class Article extends Model
             return asset('storage/'.$this->thumbnail);
         }
 
-        return 'https://via.placeholder.com/400x200?text=Image+Not+Found';
+        return asset('images/placeholders/image-not-found-400x200.svg');
     }
 }

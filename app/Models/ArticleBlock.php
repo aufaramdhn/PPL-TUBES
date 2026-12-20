@@ -54,7 +54,7 @@ class ArticleBlock extends Model
         }
 
         if (empty($this->media_path)) {
-            return 'https://via.placeholder.com/800x400?text=No+Image';
+            return asset('images/placeholders/no-image-800x400.svg');
         }
 
         if (str_starts_with($this->media_path, 'http')) {
@@ -65,6 +65,6 @@ class ArticleBlock extends Model
             return asset('storage/'.$this->media_path);
         }
 
-        return 'https://via.placeholder.com/800x400?text=Image+Not+Found';
+        return asset('images/placeholders/image-not-found-800x400.svg');
     }
 }

@@ -1,0 +1,36 @@
+branch: dev
+commit: a89f447
+suite:  tests/Feature/YouTubeConfigAndPlaceholderTest.php
+date:   2026-12-19
+
+   FAIL  Tests\Feature\YouTubeConfigAndPlaceholderTest
+  x MR-ADP-01-A: config services.youtube tersedia dengan semua key yang diperlukan             1.95s
+  x MR-ADP-01-B: article thumbnail_url fallback saat thumbnail null tidak memakai via.placeholder.com  0.25s
+  x MR-ADP-01-C: article thumbnail_url fallback saat file storage tidak ada tidak memakai via.placeholder.com  0.11s
+  x MR-ADP-01-D: articleblock media_url fallback saat media_path null tidak memakai via.placeholder.com  0.16s
+  x MR-ADP-01-E: articleblock media_url fallback saat file storage tidak ada tidak memakai via.placeholder.com  0.10s
+
+--- FAILURES ---
+
+FAILED MR-ADP-01-A
+  Failed asserting that null is of type array.
+  → config('services.youtube') = null karena blok youtube belum ada di config/services.php
+
+FAILED MR-ADP-01-B
+  Expecting 'https://via.placeholder.com/400x200?text=No+Image' not to contain 'via.placeholder.com'.
+  → Article::getThumbnailUrlAttribute() masih mengembalikan via.placeholder.com saat thumbnail null
+
+FAILED MR-ADP-01-C
+  Expecting 'https://via.placeholder.com/400x200?text=Image+Not+Found' not to contain 'via.placeholder.com'.
+  → Article::getThumbnailUrlAttribute() masih mengembalikan via.placeholder.com saat file tidak ada
+
+FAILED MR-ADP-01-D
+  Expecting 'https://via.placeholder.com/800x400?text=No+Image' not to contain 'via.placeholder.com'.
+  → ArticleBlock::getMediaUrlAttribute() masih mengembalikan via.placeholder.com saat media_path null
+
+FAILED MR-ADP-01-E
+  Expecting 'https://via.placeholder.com/800x400?text=Image+Not+Found' not to contain 'via.placeholder.com'.
+  → ArticleBlock::getMediaUrlAttribute() masih mengembalikan via.placeholder.com saat file tidak ada
+
+Tests:    5 failed (5 assertions)
+Duration: 3.09s
