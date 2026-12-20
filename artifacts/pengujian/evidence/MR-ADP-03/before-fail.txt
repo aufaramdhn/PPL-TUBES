@@ -1,0 +1,13 @@
+branch: dev
+commit: baseline sebelum PR #12 (8f901cd) dan PR #15 (8f5a924) di-merge
+suite:  MR-ADP-03 (upgrade stack + GitHub Actions CI workflow)
+date:   2026-12-20
+
+MR-ADP-03 terdiri dari dua sub-branch yang keduanya sudah merged ke dev:
+  1. adapt/MR-ADP-03-php-deps-and-ci (PR #12, merge 8f901cd) -- upgrade Laravel ke 13.48.0, PHP ^8.4, Tailwind 4.3.5, Vite 7.3.8, Alpine 3.17.6, serta melengkapi .env.example & README.md.
+  2. chore/MR-ADP-03-github-actions-ci (PR #15, merge 8f5a924) -- menambahkan GitHub Actions workflow .github/workflows/ci.yml.
+
+Kondisi baseline (commit 738a758) sebelum kedua PR di-merge:
+  - composer.json masih menulis php: ^8.2 dan laravel/framework: ^12.0 (v12.42.0), sementara composer.lock mengunci Symfony 8 yang mensyaratkan PHP >= 8.4 (pestphp/pest: ^4.1 sudah terdaftar).
+  - .env.example belum memuat variabel Google OAuth, Resend, dan YouTube Data API.
+  - File .github/workflows/ci.yml belum ada; CI tidak berjalan otomatis pada setiap push/PR.
