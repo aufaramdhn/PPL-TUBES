@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Landing;
 
 use App\Http\Controllers\Controller;
 use App\Services\YoutubeService;
-use Illuminate\Http\Request;
 
 class VideoController extends Controller
 {
@@ -19,7 +18,7 @@ class VideoController extends Controller
     {
         $currentVideo = $this->youtubeService->getVideoDetails($videoId);
 
-        if (!$currentVideo) {
+        if (! $currentVideo) {
             return redirect('/')->with('error', 'Video tidak ditemukan atau YouTube API sedang tidak tersedia.');
         }
 

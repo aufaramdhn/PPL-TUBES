@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Landing;
 
+use App\Http\Controllers\Controller;
 use App\Models\Article;
-use App\Models\Comment;
 use App\Models\Category;
+use App\Models\Comment;
 use App\Services\YoutubeService;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 
 class HomeController extends Controller
 {
@@ -17,6 +17,7 @@ class HomeController extends Controller
     {
         $this->youtubeService = $youtubeService;
     }
+
     public function index()
     {
         $heroArticle = Article::with('category')
@@ -63,7 +64,7 @@ class HomeController extends Controller
         $youtubeVideos = $this->youtubeService->getMixedChannelFeed(10, 5);
 
         $mainVideo = $youtubeVideos[0] ?? null;
-        $sideVideos = !empty($youtubeVideos) ? array_slice($youtubeVideos, 1, 4) : [];
+        $sideVideos = ! empty($youtubeVideos) ? array_slice($youtubeVideos, 1, 4) : [];
 
         return view('pages.home', compact(
             'heroArticle',
@@ -121,7 +122,7 @@ class HomeController extends Controller
     {
         $keyword = $request->search;
 
-        if (!$keyword) {
+        if (! $keyword) {
             return redirect()->route('home');
         }
 
