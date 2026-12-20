@@ -1,6 +1,6 @@
 @startuml UML_AFTER
-' Struktur kelas aktual setelah MR-COR-01..03, MR-PRF-01, MR-PRF-02, dan MR-PRF-03
-title UML Class Diagram (After Perfective Maintenance) - FocusToday
+' Struktur kelas aktual setelah seluruh 10 MR (v2.0-maintained: MR-COR-01..04, MR-ADP-01..03, MR-PRF-01..03)
+title UML Class Diagram (After Maintenance v2.0-maintained) - FocusToday
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 
@@ -108,6 +108,13 @@ package "App\\Services" {
     +updateFromRequest(request, user, comment) : bool
     +deleteComment(user, comment) : void
   }
+
+  class YoutubeService {
+    +getVideoDetails(videoId) : ?array
+    +getMixedChannelFeed(totalVideos, videosPerChannel) : array
+    +clearCache() : void
+    -fetchChannelVideos(channelId, videosPerChannel) : array
+  }
 }
 
 package "App\\Http\\Controllers (Thin Controllers)" {
@@ -115,10 +122,18 @@ package "App\\Http\\Controllers (Thin Controllers)" {
   class "Landing\\UserArticleController" as UserArticleController
   class "Admin\\CommentController" as AdminCommentController
   class "Landing\\DetailArtikelController" as DetailArtikelController
+  class "Landing\\HomeController" as HomeController {
+    +index() : View
+    +show(article) : View
+    +search(request) : View
+  }
+  class "Landing\\VideoController" as VideoController {
+    +show(videoId) : View|RedirectResponse
+  }
   class "Landing\\BookmarkController" as BookmarkController {
-    +index(request) : View
-    +toggle(request, article) : RedirectResponse
-    +destroy(request, article) : RedirectResponse
+    +index() : View
+    +toggle(article) : RedirectResponse
+    +destroy(article) : RedirectResponse
   }
   class "Landing\\DetailKategoriController" as DetailKategoriController {
     +show(category) : View
@@ -151,4 +166,7 @@ UserArticleController ..> IsEditor
 
 AdminCommentController --> CommentService
 DetailArtikelController --> CommentService
+
+HomeController --> YoutubeService
+VideoController --> YoutubeService
 @enduml
