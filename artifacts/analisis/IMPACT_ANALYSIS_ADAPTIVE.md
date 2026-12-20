@@ -1,9 +1,9 @@
-# Impact Analysis - MR-ADP-01 & MR-ADP-02
+# Impact Analysis - MR-ADP-01, MR-ADP-02, & MR-ADP-03
 
 ## Dokumen Analisis Dampak Modifikasi Kategori Adaptive
-**Tanggung Jawab**: Adit (Maintainer Adaptive)  
-**Tanggal Analisis**: 18 Desember 2026  
-**Baseline Version**: v1.0-baseline (commit 738a758)
+**Tanggung Jawab**: Aditya Eka Heriyawan (MR-ADP-01 & MR-ADP-02) dan Aufa Ramadhan (MR-ADP-03)  
+**Tanggal Analisis**: 18 Desember 2026 (diperbarui 20 Desember 2026)  
+**Baseline Version**: tag baseline (commit 738a758)
 
 ---
 
@@ -631,9 +631,59 @@ test('video page shows error when video not found', function () {
 
 ---
 
-## 3. Combined Impact Summary
+## 3. MR-ADP-03: Upgrade Stack (Laravel 13, PHP 8.4, NPM), Environment Template, & GitHub Actions CI
 
-### 3.1. Metrics Improvement
+### 3.1. Deskripsi Masalah Baseline
+
+Pada kondisi baseline (commit `738a758`), ditemukan ketidaksesuaian lingkungan pengembangan, dependensi, template konfigurasi, serta ketiadaan otomasi pengujian:
+
+1. **Konflik versi PHP pada `composer.json` vs `composer.lock`**: `composer.json` masih menuliskan `php: ^8.2`, sementara `composer.lock` sudah mengunci dependensi Symfony 8 yang mensyaratkan **PHP >= 8.4**.
+2. **Stack tertinggal dan dokumentasi tidak sinkron**: Baseline masih berjalan di Laravel `12.42.0` dan Tailwind CSS `4.1.18`, sementara `README.md` masih mencantumkan Tailwind CSS `3.x`, PHP `8.2+`, serta nama variabel YouTube yang berbeda dengan kode (`YOUTUBE_CHANNEL_ID_*` vs `YOUTUBE_CHANNEL_*`).
+3. **Template `.env.example` tidak lengkap**: Belum memuat variabel `APP_NAME=FocusToday`, Google OAuth (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URL`), Resend (`RESEND_API_KEY`), maupun YouTube Data API (`YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_MALAKA`, `YOUTUBE_CHANNEL_NARASI`).
+4. **Kesiapan test suite SQLite in-memory**: `tests/Feature/ExampleTest.php` belum mengaktifkan trait `RefreshDatabase` sehingga test gagal saat dijalankan di atas database `:memory:` kosong.
+5. **Belum ada pipeline CI otomatis**: Belum tersedia workflow GitHub Actions untuk memvalidasi build frontend (`npm run build`), automated test (`php artisan test`), dan pengecekan gaya kode (Laravel Pint) pada setiap Pull Request.
+
+### 3.2. Analisis Dampak Perubahan (Tahap 1 PR #12 & Tahap 2 PR #15)
+
+Perubahan `MR-ADP-03` dieksekusi dalam dua tahap Pull Request ke branch `dev` agar seluruh branch kerja tim langsung berdiri di atas fondasi stack dan CI yang seragam:
+
+- **Tahap 1 (PR #12, merge commit `8f901cd`, branch `adapt/MR-ADP-03-php-deps-and-ci`)**: Upgrade stack PHP/Laravel/NPM, penyelarasan `.env.example`, `README.md`, `.gitignore`, dan `tests/Feature/ExampleTest.php`. Seluruh 10 branch kerja tim dibuat ulang langsung dari `dev` setelah PR `#12` masuk agar seluruh anggota bekerja di atas Laravel 13 + PHP 8.4.
+- **Tahap 2 (PR #15, merge commit `8f5a924`, branch `chore/MR-ADP-03-github-actions-ci`)**: Penambahan workflow GitHub Actions `.github/workflows/ci.yml` yang berjalan otomatis pada `push` dan `pull_request` ke branch `dev` dan `main`.
+
+| File / Komponen | Perubahan Utama | Dampak terhadap Sistem & Tim |
+| :--- | :--- | :--- |
+| `composer.json` & `composer.lock` | Upgrade `php: ^8.4`, `laravel/framework: ^13.0` (`v13.48.0`), `laravel/tinker: ^3.0` (`v3.2.0`), `pestphp/pest-plugin-laravel: ^4.1` (`v4.1.0`), `laravel/socialite` (`5.33.0`), `resend/resend-laravel` (`1.7.0`), `blade-remix-icon` (`3.9.1`). | Menghilangkan konflik platform PHP vs Symfony 8 dan menstandarkan versi framework di seluruh tim. |
+| `package-lock.json` | Pembaruan dependensi NPM: `tailwindcss` (`4.1.18` -> `4.3.5`), `vite` (`7.3.8`), `alpinejs` (`3.17.6`). | Memastikan aset frontend ter-build bersih tanpa peringatan kompatibilitas. |
+| `.env.example` | Menambahkan `APP_NAME=FocusToday`, variabel Google OAuth, `RESEND_API_KEY`, dan variabel YouTube API yang konsisten. | Mempercepat setup lokal anggota baru dan menghindari salah penamaan key. |
+| `README.md` | Sinkronisasi badge & tabel Tech Stack (Laravel 13.x, PHP 8.4+, Tailwind CSS 4.x, Vite 7) serta instruksi variabel YouTube. | Dokumentasi proyek sesuai dengan kondisi implementasi aktual. |
+| `.gitignore` | Menambahkan `/docs` agar dokumen koordinasi internal tidak mengotori branch kode. | Memisahkan panduan internal lokal (`docs/`) dari artefak resmi repo (`artifacts/`). |
+| `tests/Feature/ExampleTest.php` | Mengaktifkan `RefreshDatabase`. | Memastikan pengujian SQLite `:memory:` berjalan bersih dan repeatable di lokal maupun CI. |
+| `.github/workflows/ci.yml` | Pipeline CI otomatis: PHP `8.4`, Node.js `22`, `composer install`, setup `.env` + SQLite, `npm ci && npm run build`, `php artisan test`, serta pengecekan Laravel Pint (`continue-on-error: true` sebagai advisory saat transisi menuju `MR-PRF-02`). | Setiap PR dan push ke `dev`/`main` otomatis terverifikasi sebelum merge, mencegah regresi kode. |
+
+### 3.3. Risk Assessment MR-ADP-03
+
+| Risk | Tingkat | Strategi Mitigasi | Status |
+| :--- | :--- | :--- | :--- |
+| Breaking changes akibat upgrade mayor Laravel 12 -> 13 | Medium | Jalankan `npm run build` dan `php artisan test` segera setelah upgrade, lalu buat branch MR lain dari `dev` pasca upgrade. | Mitigated |
+| Perbedaan versi PHP di komputer anggota (< 8.4) | Medium | Dokumentasikan syarat PHP `8.4+` di `README.md` dan `composer.json`, serta kunci versi `8.4` pada CI GitHub Actions. | Mitigated |
+| CI gagal akibat `.env` atau file SQLite belum ada | Low | Workflow CI secara eksplisit menyalin `.env.example`, menjalankan `key:generate`, dan membuat `database/database.sqlite`. | Mitigated |
+| Potensi konflik `composer.lock` dengan `MR-COR-03` (`symfony/html-sanitizer`) | Low | Merge PR `#12` (upgrade stack) terlebih dahulu ke `dev` sebelum seluruh branch MR dibuat ulang dari `dev`. | Mitigated |
+
+### 3.4. Verifikasi & Hasil Pengujian MR-ADP-03
+
+- **Verifikasi PR #12 (Tahap 1)**:
+  - `php artisan --version`: `Laravel Framework 13.48.0`.
+  - `npm run build`: lulus bersih (`vite v7.3.8`).
+  - `php artisan test`: `2 passed (2 assertions)`.
+- **Verifikasi PR #15 (Tahap 2) hingga kondisi `dev` pasca PR #25**:
+  - Workflow CI GitHub Actions aktif pada seluruh PR (`#13` s.d. `#25`) dan push ke `dev` dengan status **`SUCCESS`**.
+  - Kondisi `dev` akhir pasca `MR-ADP-01`, `MR-ADP-02`, dan PR `#25`: **`61 passed (224 assertions)`**, Larastan Level 5 **`0 errors`**, dan Laravel Pint **`100% pass`** di seluruh `app/`.
+
+---
+
+## 4. Combined Impact Summary
+
+### 4.1. Metrics Improvement
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|
@@ -644,8 +694,11 @@ test('video page shows error when video not found', function () {
 | **Failed Response Cache** | 60 min | 0 min | -100% |
 | **Timeout Protection** | ❌ No | ✅ Yes (10s) | ♾️ |
 | **User Error Info** | 0% (silent/raw errors) | 100% (friendly messages) | +100% |
+| **Stack & PHP Compatibility** | Konflik (`php ^8.2` vs Symfony 8 / Laravel 12.42) | Konsisten (`php ^8.4` / Laravel 13.48 / Tailwind 4.3.5) | Resolved |
+| **Environment Template** | Tidak lengkap (missing OAuth/Resend/YouTube) | Lengkap di `.env.example` (tanpa duplikasi) | +100% |
+| **Automated CI Pipeline** | Tidak ada | GitHub Actions CI (`build` + `Pest` + `Pint`) | Active |
 
-### 3.2. Developer Experience
+### 4.2. Developer Experience
 
 **Before**:
 - ⏱️ Setup time: ~30 min (guessing env variables)
@@ -661,7 +714,7 @@ test('video page shows error when video not found', function () {
 
 **DX Improvement**: 🚀 **~80% better**
 
-### 3.3. User Experience
+### 4.3. User Experience
 
 **Scenario: YouTube API Down**
 
@@ -687,9 +740,9 @@ User visit homepage
 
 ---
 
-## 4. Deployment Impact & Checklist
+## 5. Deployment Impact & Checklist
 
-### 4.1. Deployment Requirements
+### 5.1. Deployment Requirements
 
 #### Before Deployment
 - [ ] Review all code changes
@@ -730,7 +783,7 @@ User visit homepage
 - [ ] Verify placeholder images working
 - [ ] User acceptance testing
 
-### 4.2. Rollback Plan
+### 5.2. Rollback Plan
 
 Jika terjadi masalah setelah deployment:
 
@@ -751,7 +804,7 @@ Jika terjadi masalah setelah deployment:
    - Fix issue di development
    - Re-test sebelum re-deploy
 
-### 4.3. Zero-Downtime Consideration
+### 5.3. Zero-Downtime Consideration
 
 Changes ini **safe untuk zero-downtime deployment** karena:
 - ✅ No database migration
@@ -761,9 +814,9 @@ Changes ini **safe untuk zero-downtime deployment** karena:
 
 ---
 
-## 5. Kesimpulan Impact Analysis
+## 6. Kesimpulan Impact Analysis
 
-### 5.1. Positive Impacts (✅)
+### 6.1. Positive Impacts (✅)
 
 1. **Reliability**: Aplikasi lebih resilient terhadap API failures
 2. **Performance**: Timeout prevent hanging, faster placeholder loading
@@ -774,7 +827,7 @@ Changes ini **safe untuk zero-downtime deployment** karena:
 7. **Deployment**: Production-ready dengan config caching
 8. **Monitoring**: Comprehensive error logging
 
-### 5.2. Risks Identified (⚠️)
+### 6.2. Risks Identified (⚠️)
 
 | Risk | Mitigation Strategy | Status |
 |------|---------------------|--------|
@@ -785,7 +838,7 @@ Changes ini **safe untuk zero-downtime deployment** karena:
 
 **Overall Risk**: 🟢 **LOW and Well-Mitigated**
 
-### 5.3. ROI (Return on Investment)
+### 6.3. ROI (Return on Investment)
 
 **Investment**:
 - Development time: ~4-6 hours
@@ -810,21 +863,21 @@ Changes ini **safe untuk zero-downtime deployment** karena:
 
 ---
 
-## 6. Rekomendasi
+## 7. Rekomendasi
 
-### 6.1. Immediate Actions
-1. ✅ Merge MR-ADP-01 dan MR-ADP-02 setelah testing
-2. ✅ Update README.md dengan environment setup instructions
+### 7.1. Immediate Actions
+1. ✅ Merge MR-ADP-01, MR-ADP-02, dan MR-ADP-03 ke branch `dev` (selesai: PR `#12`, `#15`, `#23`, `#24`)
+2. ✅ Update README.md dengan environment setup instructions & Tech Stack Laravel 13 / PHP 8.4+
 3. ✅ Setup log monitoring di production
 4. ✅ Document YouTube API rate limits & quota
 
-### 6.2. Future Improvements
+### 7.2. Future Improvements
 1. 🔮 Consider adding circuit breaker pattern untuk YouTube API
 2. 🔮 Add health check endpoint (`/health`) untuk monitoring
 3. 🔮 Implement queue untuk YouTube API calls (async processing)
 4. 🔮 Add Prometheus metrics export untuk advanced monitoring
 
-### 6.3. Best Practices Established
+### 7.3. Best Practices Established
 1. ✅ Always use `config()` instead of `env()` outside config files
 2. ✅ Always add timeout pada external HTTP requests
 3. ✅ Always log errors dengan context untuk debugging
@@ -834,7 +887,7 @@ Changes ini **safe untuk zero-downtime deployment** karena:
 
 ---
 
-**Prepared by**: Adit (Maintainer Adaptive)  
+**Prepared by**: Aditya Eka Heriyawan (MR-ADP-01 & MR-ADP-02) dan Aufa Ramadhan (MR-ADP-03)  
 **Review by**: Tim PPL-TUBES  
-**Approved for**: Testing & Merge  
-**Date**: 18 Desember 2026
+**Approved for**: Integrated into `dev`  
+**Date**: 20 Desember 2026
