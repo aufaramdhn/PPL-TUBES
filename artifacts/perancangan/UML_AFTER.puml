@@ -1,0 +1,172 @@
+@startuml UML_AFTER
+' Struktur kelas aktual setelah seluruh 10 MR (v2.0-maintained: MR-COR-01..04, MR-ADP-01..03, MR-PRF-01..03)
+title UML Class Diagram (After Maintenance v2.0-maintained) - FocusToday
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "App\\Traits" {
+  interface Filterable <<trait>> {
+    +scopeFilter(query, filters) : Builder
+    #filterSearchColumns() : array
+    #filterSortColumn() : string
+    #applyCustomFilters(query, filters) : void
+  }
+}
+
+package "App\\Support & Middleware" {
+  class ArticleContentSanitizer {
+    {static} +clean(html) : ?string
+  }
+  class IsEditor {
+    +handle(request, next) : Response
+  }
+}
+
+package "App\\Models" {
+  class User {
+    +articles() : HasMany
+    +bookmarks() : HasMany
+    +bookmarkedArticles() : BelongsToMany
+    +hasBookmarked(Article) : bool
+    +isAdmin() : bool
+    +canManageArticles() : bool
+    +getAvatarUrlAttribute() : string
+  }
+
+  class Article {
+    +author() : BelongsTo
+    +category() : BelongsTo
+    +tags() : BelongsToMany
+    +comments() : HasMany
+    +blocks() : HasMany
+    +bookmarks() : HasMany
+    +bookmarkedBy() : BelongsToMany
+    +scopePublished(query) : Builder
+    +getThumbnailUrlAttribute() : string
+  }
+
+  class ArticleBlock {
+    +article() : BelongsTo
+    +setContentAttribute(value) : void
+    +getSafeContentAttribute() : ?string
+    +getMediaUrlAttribute() : ?string
+  }
+
+  class Bookmark {
+    +user_id : int
+    +article_id : int
+    +user() : BelongsTo
+    +article() : BelongsTo
+  }
+
+  class Category {
+    +articles() : HasMany
+  }
+
+  class Tag {
+    +articles() : BelongsToMany
+  }
+
+  class Comment {
+    +article() : BelongsTo
+    +user() : BelongsTo
+  }
+}
+
+package "App\\Http\\Requests" {
+  abstract class ArticleFormRequest {
+    #baseArticleRules() : array
+    +messages() : array
+  }
+
+  class StoreArticleRequest {
+    +authorize() : bool
+    +rules() : array
+  }
+
+  class UpdateArticleRequest {
+    +authorize() : bool
+    +rules() : array
+  }
+}
+
+package "App\\Services" {
+  class ArticleService {
+    +listForAdmin(filters, status) : LengthAwarePaginator
+    +listForAuthor(authorId, filters, status) : LengthAwarePaginator
+    +loadDetail(article) : Article
+    +createArticle(author, validated, request) : Article
+    +updateArticle(article, validated, request) : Article
+    +deleteArticle(article) : void
+    +archiveArticle(article) : void
+    +restoreArticle(article) : void
+    +authorizeOwnership(article, userId) : void
+  }
+
+  class CommentService {
+    +createFromRequest(request, user) : Comment
+    +updateFromRequest(request, user, comment) : bool
+    +deleteComment(user, comment) : void
+  }
+
+  class YoutubeService {
+    +getVideoDetails(videoId) : ?array
+    +getMixedChannelFeed(totalVideos, videosPerChannel) : array
+    +clearCache() : void
+    -fetchChannelVideos(channelId, videosPerChannel) : array
+  }
+}
+
+package "App\\Http\\Controllers (Thin Controllers)" {
+  class "Admin\\ArticleController" as AdminArticleController
+  class "Landing\\UserArticleController" as UserArticleController
+  class "Admin\\CommentController" as AdminCommentController
+  class "Landing\\DetailArtikelController" as DetailArtikelController
+  class "Landing\\HomeController" as HomeController {
+    +index() : View
+    +show(article) : View
+    +search(request) : View
+  }
+  class "Landing\\VideoController" as VideoController {
+    +show(videoId) : View|RedirectResponse
+  }
+  class "Landing\\BookmarkController" as BookmarkController {
+    +index() : View
+    +toggle(article) : RedirectResponse
+    +destroy(article) : RedirectResponse
+  }
+  class "Landing\\DetailKategoriController" as DetailKategoriController {
+    +show(category) : View
+    +terbaru() : View
+    -sendToView(category, articles) : View
+  }
+}
+
+ArticleFormRequest <|-- StoreArticleRequest
+ArticleFormRequest <|-- UpdateArticleRequest
+
+Filterable <|.. User
+Filterable <|.. Article
+Filterable <|.. Category
+Filterable <|.. Tag
+
+User "1" --> "*" Bookmark
+Article "1" --> "*" Bookmark
+Article "1" *-- "*" ArticleBlock
+ArticleBlock ..> ArticleContentSanitizer
+BookmarkController --> Bookmark
+
+AdminArticleController --> ArticleService
+AdminArticleController ..> StoreArticleRequest
+AdminArticleController ..> UpdateArticleRequest
+UserArticleController --> ArticleService
+UserArticleController ..> StoreArticleRequest
+UserArticleController ..> UpdateArticleRequest
+UserArticleController ..> IsEditor
+
+AdminCommentController --> CommentService
+DetailArtikelController --> CommentService
+
+HomeController --> YoutubeService
+VideoController --> YoutubeService
+@enduml

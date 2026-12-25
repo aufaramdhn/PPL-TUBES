@@ -5,15 +5,16 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
     public function index(Request $request)
     {
-        $categories = Category::filter($request->all())->paginate(10);
+        $categories = Category::filter($request->all())->paginate(10)->withQueryString();
+
         return view('admin.kategori.index', compact('categories'));
     }
 
@@ -73,6 +74,7 @@ class CategoryController extends Controller
         }
 
         $category->delete();
+
         return back()->with('success', 'Kategori dihapus.');
     }
 }

@@ -1,0 +1,23 @@
+branch: adapt/MR-ADP-01-youtube-config-and-placeholder
+commit: 8b4fcab (setelah rebase ke origin/dev a89f447)
+suite:  full suite (php artisan test)
+date:   2026-12-19
+
+   PASS  Tests\Unit\ExampleTest                             (1 test)
+   PASS  Tests\Feature\ArticleOwnershipTest                (10 tests)
+   PASS  Tests\Feature\ArticleXssSanitizationTest          (5 tests)
+   PASS  Tests\Feature\BookmarkTest                        (6 tests)
+   PASS  Tests\Feature\ExampleTest                         (1 test)
+   PASS  Tests\Feature\PublicArticleAccessTest             (5 tests)
+   PASS  Tests\Feature\QueryAndPaginationTest               (7 tests)
+   PASS  Tests\Feature\RoleEscalationTest                  (10 tests)
+   PASS  Tests\Feature\ServiceAndFilterableRefactoringTest  (4 tests)
+   PASS  Tests\Feature\YouTubeConfigAndPlaceholderTest
+  v MR-ADP-01-A: config services.youtube tersedia dengan semua key yang diperlukan             0.07s
+  v MR-ADP-01-B: article thumbnail_url fallback saat thumbnail null tidak memakai via.placeholder.com  0.09s
+  v MR-ADP-01-C: article thumbnail_url fallback saat file storage tidak ada tidak memakai via.placeholder.com  0.12s
+  v MR-ADP-01-D: articleblock media_url fallback saat media_path null tidak memakai via.placeholder.com  0.07s
+  v MR-ADP-01-E: articleblock media_url fallback saat file storage tidak ada tidak memakai via.placeholder.com  0.08s
+
+Tests:    54 passed (208 assertions)
+Duration: 8.36s

@@ -1,0 +1,54 @@
+
+Parsing all files...
+Executing system analyzes...LOC
+    Lines of code                               1225
+    Logical lines of code                       1217
+    Comment lines of code                       8
+    Average volume                              455.21
+    Average comment weight                      2.26
+    Average intelligent content                 2.26
+    Logical lines of code by class              40.57
+    Logical lines of code by method             11.59
+
+Object oriented programming
+    Classes                                     30
+    Interface                                   0
+    Methods                                     105
+    Methods by class                            3.5
+    Lack of cohesion of methods                 3.27
+    
+Coupling
+    Average afferent coupling                   0.77
+    Average efferent coupling                   3.33
+    Average instability                         0.81
+    Depth of Inheritance Tree                   1.5
+    
+Package
+    Packages                                    7
+    Average classes per package                 4.29
+    Average distance                            0.09
+    Average incoming class dependencies         2
+    Average outgoing class dependencies         6.43
+    Average incoming package dependencies       0.57
+    Average outgoing package dependencies       3.57
+
+Complexity
+    Average Cyclomatic complexity by class      7
+    Average Weighted method count by class      9.5
+    Average Relative system complexity          88.67
+    Average Difficulty                          5.17
+    
+Bugs
+    Average bugs by class                       0.07
+    Average defects by class (Kan)              0.46
+
+Violations
+    Critical                                    0
+    Error                                       7
+    Warning                                     3
+    Information                                 0
+
+HTML report generated in "c:\Users\mp2kj\Projects\PPLTUBES\artifacts-ariel\metrics-before\phpmetrics/" directory
+XML report generated in "c:\Users\mp2kj\Projects\PPLTUBES\artifacts-ariel\metrics-before\phpmetrics\violations.xml".
+
+[32mDone[0m

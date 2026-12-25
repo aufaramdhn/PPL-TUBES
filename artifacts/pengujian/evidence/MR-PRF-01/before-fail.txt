@@ -1,0 +1,29 @@
+branch: dev (commit 4bffd3d, baseline sebelum PR #19 / refactor/MR-PRF-01-pagination-and-query-opt di-merge)
+suite:  php artisan test --no-ansi tests/Feature/QueryAndPaginationTest.php
+date:   2026-12-20
+
+   FAIL  Tests\Feature\QueryAndPaginationTest
+  x category detail page paginates articles and keeps page 2 clean without false empty message                   3.30s
+  x terbaru page paginates recent published articles                                                             0.22s
+  v admin user, category, and tag paginators preserve query string filters                                       1.04s
+  x admin dashboard eager loads blocks for popular articles without N+1 queries                                  0.34s
+  x admin article index eager loads blocks and tags without unused full table query                              0.37s
+  x user article index eager loads blocks and tags without unused full table query                               0.67s
+  x admin and user article show load relations without redundant article lookup or comment N+1                   0.30s
+
+Ringkasan kegagalan (stack trace dipangkas sesuai konvensi TEST_PLAN.md):
+  1. category detail page paginates articles and keeps page 2 clean without false empty message
+     Error: Call to a member function count() on null (at tests\Feature\QueryAndPaginationTest.php:31)
+  2. terbaru page paginates recent published articles
+     Error: Call to a member function count() on null (at tests\Feature\QueryAndPaginationTest.php:57)
+  3. admin dashboard eager loads blocks for popular articles without N+1 queries
+     Failed asserting that actual size 4 matches expected size 1. (at line 116 -- N+1 query article_blocks)
+  4. admin article index eager loads blocks and tags without unused full table query
+     Failed asserting that true is false. (at line 153 -- assertViewMissing('articles_blocks'))
+  5. user article index eager loads blocks and tags without unused full table query
+     Failed asserting that true is false. (at line 213 -- assertViewMissing('articles_blocks'))
+  6. admin and user article show load relations without redundant article lookup or comment N+1
+     Failed asserting that actual size 2 matches expected size 1. (at line 278 -- redundant article select)
+
+  Tests:    6 failed, 1 passed (17 assertions)
+  Duration: 7.58s

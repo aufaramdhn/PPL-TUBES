@@ -1,0 +1,47 @@
+branch: dev
+commit: ec1ba88
+suite:  tests/Feature/YoutubeResilienceAndOAuthLogTest.php
+date:   2026-12-19
+
+   FAIL  Tests\Feature\YoutubeResilienceAndOAuthLogTest
+  x MR-ADP-02-A: YoutubeService dapat di-resolve dari service container                   8.27s
+  x MR-ADP-02-B: getMixedChannelFeed mengembalikan array kosong saat API key tidak dikonfigurasi  0.06s
+  x MR-ADP-02-C: getMixedChannelFeed mengembalikan array kosong saat YouTube API mengembalikan error 500  0.72s
+  x MR-ADP-02-D: getMixedChannelFeed tidak menyimpan cache saat semua request API gagal   0.43s
+  x MR-ADP-02-E: getVideoDetails mengembalikan null saat API key tidak dikonfigurasi       0.04s
+  x MR-ADP-02-F: getVideoDetails mengembalikan null saat terjadi exception HTTP (timeout simulasi)  0.04s
+  v MR-ADP-02-G: GoogleController callback tidak menampilkan pesan exception mentah saat OAuth gagal  6.50s
+
+--- FAILURES ---
+
+FAILED MR-ADP-02-A
+  Failed asserting that false is true.
+  → class App\Services\YoutubeService belum ada di baseline
+
+FAILED MR-ADP-02-B
+  Error: Class "App\Services\YoutubeService" not found
+  → YoutubeService belum ada, controller langsung memanggil env('YOUTUBE_API_KEY') tanpa fallback
+
+FAILED MR-ADP-02-C
+  Error: Class "App\Services\YoutubeService" not found
+  → Tidak ada error handling saat HTTP 500; env() langsung dipakai tanpa try-catch
+
+FAILED MR-ADP-02-D
+  Error: Class "App\Services\YoutubeService" not found
+  → Baseline menyimpan cache apapun hasilnya (Cache::remember selalu menyimpan)
+
+FAILED MR-ADP-02-E
+  Error: Class "App\Services\YoutubeService" not found
+  → Tidak ada guard api_key kosong di baseline
+
+FAILED MR-ADP-02-F
+  Error: Class "App\Services\YoutubeService" not found
+  → Tidak ada try-catch di VideoController::show() di baseline
+
+PASSED MR-ADP-02-G (expected pass di baseline)
+  → GoogleController sudah redirect saat OAuth gagal (Socialite InvalidStateException)
+  → Namun di baseline $e->getMessage() masih ditampilkan ke session flash jika user sudah login.
+  → Test G memverifikasi tidak ada stack trace mentah di Location header dan content, bukan flash message.
+
+Tests:    6 failed, 1 passed (8 assertions)
+Duration: 26.42s

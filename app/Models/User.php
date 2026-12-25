@@ -2,15 +2,30 @@
 
 namespace App\Models;
 
-use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Notifications\Notifiable;
+use App\Traits\Filterable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
+/**
+ * Model pengguna aplikasi beserta helper otorisasi peran dan filter.
+ */
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasFactory, Notifiable;
+    use Filterable, HasFactory, Notifiable;
+
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_EDITOR = 'editor';
+
+    public const ROLE_USER = 'user';
+
+    /** Role yang boleh dipilih sendiri oleh user non-admin (onboarding & profil). */
+    public const SELF_ASSIGNABLE_ROLES = [self::ROLE_USER, self::ROLE_EDITOR];
 
     protected $fillable = [
         'name',
@@ -36,59 +51,94 @@ class User extends Authenticatable implements MustVerifyEmail
         'is_onboarded' => 'boolean',
     ];
 
-    public function isAdmin()
+    /**
+     * Daftar artikel yang ditulis pengguna.
+     *
+     * @return HasMany<Article, $this>
+     */
+    public function articles(): HasMany
     {
-        return $this->role === 'admin';
+        return $this->hasMany(Article::class);
     }
 
-    public function scopeFilter($query, array $filters)
+    /**
+     * Periksa apakah pengguna memiliki peran admin.
+     */
+    public function isAdmin(): bool
     {
-        $query->when($filters['search'] ?? false, function ($query, $search) {
-            return $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('email', 'like', '%' . $search . '%');
-            });
-        });
-
-        $query->when($filters['role'] ?? false, function ($query, $role) {
-            return $query->where('role', $role);
-        });
-
-        $query->when($filters['start_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '>=', $date);
-        });
-
-        $query->when($filters['end_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '<=', $date);
-        });
-
-        $query->when($filters['sort'] ?? null, function ($query, $sort) {
-            switch ($sort) {
-                case 'nama_asc':
-                    return $query->orderBy('name', 'asc');
-                case 'nama_desc':
-                    return $query->orderBy('name', 'desc');
-                case 'tanggal_desc':
-                case 'latest':
-                    return $query->latest();
-                case 'tanggal_asc':
-                case 'oldest':
-                    return $query->oldest();
-                default:
-                    return $query->oldest();
-            }
-        });
+        return $this->role === self::ROLE_ADMIN;
     }
 
-    public function getAvatarUrlAttribute()
+    /**
+     * Periksa apakah pengguna berhak mengelola artikel.
+     */
+    public function canManageArticles(): bool
+    {
+        return in_array($this->role, [self::ROLE_EDITOR, self::ROLE_ADMIN], true);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    protected function filterSearchColumns(): array
+    {
+        return ['name', 'email'];
+    }
+
+    /**
+     * Terapkan filter peran khusus user.
+     *
+     * @param  Builder<static>  $query
+     * @param  array<string, mixed>  $filters
+     */
+    protected function applyCustomFilters(Builder $query, array $filters): void
+    {
+        if (! empty($filters['role']) && is_string($filters['role'])) {
+            $query->where('role', $filters['role']);
+        }
+    }
+
+    /**
+     * URL avatar pengguna dengan fallback UI Avatars.
+     */
+    public function getAvatarUrlAttribute(): string
     {
         if ($this->avatar) {
             if (str_starts_with($this->avatar, 'http')) {
                 return $this->avatar;
             }
-            return asset('storage/' . $this->avatar);
+
+            return asset('storage/'.$this->avatar);
         }
 
-        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&color=7F9CF5&background=EBF4FF';
+        return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&color=7F9CF5&background=EBF4FF';
+    }
+
+    /**
+     * Daftar catatan bookmark milik pengguna.
+     *
+     * @return HasMany<Bookmark, $this>
+     */
+    public function bookmarks(): HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    /**
+     * Daftar artikel yang disimpan (bookmark) oleh pengguna.
+     *
+     * @return BelongsToMany<Article, $this>
+     */
+    public function bookmarkedArticles(): BelongsToMany
+    {
+        return $this->belongsToMany(Article::class, 'bookmarks')->withTimestamps();
+    }
+
+    /**
+     * Periksa apakah pengguna telah menyimpan artikel tertentu.
+     */
+    public function hasBookmarked(Article $article): bool
+    {
+        return $this->bookmarks()->where('article_id', $article->id)->exists();
     }
 }

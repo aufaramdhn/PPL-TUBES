@@ -1,0 +1,52 @@
+
+Parsing all files...
+Executing system analyzes...LOC
+    Lines of code                               1791
+    Logical lines of code                       1428
+    Comment lines of code                       363
+    Average volume                              318.48
+    Average comment weight                      20.64
+    Average intelligent content                 20.64
+    Logical lines of code by class              35.7
+    Logical lines of code by method             8.76
+
+Object oriented programming
+    Classes                                     40
+    Interface                                   0
+    Methods                                     163
+    Methods by class                            4.08
+    Lack of cohesion of methods                 2.73
+    
+Coupling
+    Average afferent coupling                   1.18
+    Average efferent coupling                   3.73
+    Average instability                         0.77
+    Depth of Inheritance Tree                   1.43
+    
+Package
+    Packages                                    11
+    Average classes per package                 3.64
+    Average distance                            0.18
+    Average incoming class dependencies         2.64
+    Average outgoing class dependencies         7.18
+    Average incoming package dependencies       1
+    Average outgoing package dependencies       4.09
+
+Complexity
+    Average Cyclomatic complexity by class      5.08
+    Average Weighted method count by class      8.1
+    Average Relative system complexity          53.93
+    Average Difficulty                          4.53
+    
+Bugs
+    Average bugs by class                       0.05
+    Average defects by class (Kan)              0.35
+
+Violations
+    Critical                                    0
+    Error                                       1
+    Warning                                     4
+    Information                                 0
+
+
+[32mDone[0m

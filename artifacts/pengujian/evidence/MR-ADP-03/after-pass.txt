@@ -1,0 +1,27 @@
+branch: feat/MR-ADP-03-ci-workflow + feat/MR-ADP-03-stack-upgrade
+commit: (HEAD setelah kedua PR merged ke dev)
+suite:  MR-ADP-03 (CI workflow + upgrade stack)
+date:   2026-12-19
+
+Verifikasi PR #15 — CI Workflow:
+  - File .github/workflows/ci.yml berhasil ditambahkan.
+  - Workflow menjalankan: npm run build, php artisan test, php vendor/bin/pint --test.
+  - Status GitHub Actions: PASSED (hijau) pada push ke branch PR #15.
+
+Verifikasi PR #12 — Upgrade Stack:
+  - Laravel upgrade ke 13.48.0 — OK.
+  - PHP constraint diperbarui ke ^8.4 — OK.
+  - Pest diperbarui ke ^4.1 (pest-plugin-laravel ^4.0) — OK.
+  - composer install selesai tanpa conflict.
+
+Full test suite setelah upgrade:
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response
+
+  Tests:    2 passed (2 assertions)
+  Duration: ~4s
+
+Tidak ada test yang gagal atau di-skip. CI workflow berjalan hijau.

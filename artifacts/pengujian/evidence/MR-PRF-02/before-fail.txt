@@ -1,0 +1,22 @@
+branch: dev (commit 4bffd3d, baseline sebelum PR #21 / refactor/MR-PRF-02-service-and-dedup di-merge)
+suite:  php artisan test --no-ansi tests/Feature/ServiceAndFilterableRefactoringTest.php
+date:   2026-12-20
+
+Catatan:
+  - MR-PRF-02 merupakan refactoring arsitektur yang mempertahankan perilaku (behavior-preserving):
+    ekstraksi ArticleService, CommentService, Store/UpdateArticleRequest, Trait Filterable, dan
+    pembersihan dead code.
+  - Pada commit 4bffd3d (sebelum patch), app/Services/ dan app/Traits/ belum ada sehingga file test
+    ServiceAndFilterableRefactoringTest belum tersedia di baseline; saat test dijalankan di atas
+    commit 4bffd3d, seluruh 4 pengujian perilaku lulus (tidak mengubah behavior fungsional).
+  - Bukti peningkatan struktur kode tersedia pada artifacts/analisis/CODE_SMELL_AND_METRICS.md
+    (PHPStan Level 5, PhpMetrics CCN/MI, dan Laravel Pint before vs after).
+
+   PASS  Tests\Feature\ServiceAndFilterableRefactoringTest
+  v filterable trait filters and sorts article, user, category, and tag uniformly                                2.04s
+  v article form requests validate required fields and allow admin article store and destroy with media cleanup  0.65s
+  v article service archives, restores, and preserves existing media path on update                              0.23s
+  v comment service preserves store update and delete authorization across admin and landing controllers         0.36s
+
+  Tests:    4 passed (38 assertions)
+  Duration: 4.80s

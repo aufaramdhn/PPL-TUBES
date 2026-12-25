@@ -1,0 +1,17 @@
+Note: Using configuration file C:\Users\mp2kj\Projects\PPLTUBES\.tools\larastan-audit\phpstan.neon.
+ ------ ------------------------------------------------------- 
+  Line   View\Components\confirm-modal.php                      
+ ------ ------------------------------------------------------- 
+  9      Syntax error, unexpected '-', expecting '{' on line 9  
+         🪪  phpstan.parse (non-ignorable)                      
+  22     Syntax error, unexpected T_PUBLIC on line 22           
+         🪪  phpstan.parse (non-ignorable)                      
+ ------ ------------------------------------------------------- 
+
+
+ [ERROR] Found 2 errors                                                                                                
+
+⚠️  Result is incomplete because of severe errors. ⚠️
+   Fix these errors first and then re-run PHPStan
+   to get all reported errors.
+

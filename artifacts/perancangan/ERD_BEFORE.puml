@@ -1,0 +1,106 @@
+@startuml ERD_BEFORE
+title Entity Relationship Diagram (Before Maintenance) - FocusToday (8 Tabel)
+hide circle
+skinparam linetype ortho
+
+entity "users" as users {
+  *id : bigint <<PK>>
+  --
+  name : varchar
+  *email : varchar <<UK>>
+  google_id : varchar
+  google_token : varchar
+  avatar : varchar
+  is_onboarded : boolean
+  email_verified_at : timestamp
+  password : varchar
+  status : boolean
+  role : varchar
+  is_banned : boolean
+  remember_token : varchar
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "categories" as categories {
+  *id : bigint <<PK>>
+  --
+  *name : varchar <<UK>>
+  *slug : varchar <<UK>>
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "articles" as articles {
+  *id : bigint <<PK>>
+  --
+  *user_id : bigint <<FK>>
+  *category_id : bigint <<FK>>
+  title : varchar
+  *slug : varchar <<UK>>
+  status : varchar
+  thumbnail : varchar
+  published_at : timestamp
+  views : integer
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "article_blocks" as article_blocks {
+  *id : bigint <<PK>>
+  --
+  *article_id : bigint <<FK>>
+  type : varchar
+  content : text
+  media_path : varchar
+  position : integer
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "comments" as comments {
+  *id : bigint <<PK>>
+  --
+  *article_id : bigint <<FK>>
+  *user_id : bigint <<FK>>
+  content : text
+  status : varchar
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "tags" as tags {
+  *id : bigint <<PK>>
+  --
+  name : varchar
+  *slug : varchar <<UK>>
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "article_tag" as article_tag {
+  *id : bigint <<PK>>
+  --
+  *article_id : bigint <<FK>>
+  *tag_id : bigint <<FK>>
+}
+
+entity "sessions" as sessions {
+  *id : varchar <<PK>>
+  --
+  user_id : bigint <<FK>>
+  ip_address : varchar
+  user_agent : text
+  payload : longtext
+  last_activity : integer
+}
+
+users ||--o{ articles : "writes"
+users ||--o{ comments : "posts"
+users ||--o{ sessions : "has"
+categories ||--o{ articles : "groups"
+articles ||--o{ article_blocks : "contains"
+articles ||--o{ comments : "receives"
+articles ||--o{ article_tag : "tagged_in"
+tags ||--o{ article_tag : "assigned_to"
+@enduml

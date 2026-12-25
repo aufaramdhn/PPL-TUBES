@@ -1,0 +1,4 @@
+
+Parsing all files...
+
+[31mSyntax error, unexpected '-', expecting '{' on line 9[0m

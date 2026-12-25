@@ -1,0 +1,15 @@
+branch: feat/MR-PRF-03-article-bookmark
+commit: (HEAD setelah patch)
+suite:  tests/Feature/BookmarkTest.php
+date:   2026-12-19
+
+   PASS  Tests\Feature\BookmarkTest
+  ✓ guest cannot access bookmark list or toggle bookmark                                  1.00s
+  ✓ unonboarded user is redirected to onboarding when accessing bookmarks                 0.08s
+  ✓ authenticated onboarded user can toggle bookmark on published article                 0.11s
+  ✓ user cannot bookmark a draft or archived article                                      0.09s
+  ✓ user only sees their own bookmarked published articles and can remove them             0.20s
+  ✓ article detail page reflects bookmark button state for authenticated user             1.27s
+
+  Tests:    6 passed (24 assertions)
+  Duration: 3.22s

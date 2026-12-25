@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Models\User;
-use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\AbstractProvider;
 
 class GoogleController extends Controller
 {
@@ -29,13 +31,15 @@ class GoogleController extends Controller
     public function callback()
     {
         try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
+            /** @var AbstractProvider $provider */
+            $provider = Socialite::driver('google');
+            $googleUser = $provider->stateless()->user();
 
             $userByEmail = User::where('email', $googleUser->getEmail())->first();
 
             $currentUser = Auth::user();
 
-            if (!Auth::check() && $userByEmail) {
+            if (! Auth::check() && $userByEmail) {
                 Auth::login($userByEmail);
                 $currentUser = $userByEmail;
             }
@@ -50,9 +54,8 @@ class GoogleController extends Controller
                 }
 
                 $currentUser->update([
-                    'google_id' => $googleUser->getId()
+                    'google_id' => $googleUser->getId(),
                 ]);
-
 
                 $source = session('auth_source');
                 session()->forget('auth_source');
@@ -80,20 +83,28 @@ class GoogleController extends Controller
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
                     'password' => Hash::make(Str::random(16)),
-                    'role' => 'user'
+                    'role' => 'user',
                 ]);
                 event(new Registered($user));
             }
 
             Auth::login($user);
 
-            if (!$user->hasVerifiedEmail()) {
+            if (! $user->hasVerifiedEmail()) {
                 return redirect()->route('verification.notice')
                     ->with('success', 'Akun berhasil dibuat! Silakan cek email untuk verifikasi.');
             }
+
             return redirect('/profile')->with('success', 'Login Berhasil melalui Google!');
         } catch (\Exception $e) {
-            return redirect('/login')->with('error', 'Error: ' . $e->getMessage());
+            // Log the actual error for debugging
+            Log::error('Google OAuth callback failed', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            // Return user-friendly error message
+            return redirect('/login')->with('error', 'Terjadi kesalahan saat login dengan Google. Silakan coba lagi.');
         }
     }
 

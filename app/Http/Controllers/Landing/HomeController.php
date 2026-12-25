@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers\Landing;
 
-use App\Models\Article;
-use App\Models\Comment;
-use App\Models\Category;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Cache;
+use App\Models\Article;
+use App\Models\Category;
+use App\Models\Comment;
+use App\Services\YoutubeService;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    protected YoutubeService $youtubeService;
+
+    public function __construct(YoutubeService $youtubeService)
+    {
+        $this->youtubeService = $youtubeService;
+    }
+
     public function index()
     {
         $heroArticle = Article::with('category')
@@ -55,40 +61,10 @@ class HomeController extends Controller
             ->take(4)
             ->get();
 
-
-        $youtubeVideos = Cache::remember('youtube_feed_mixed_home', 3600, function () {
-            $apiKey = env('YOUTUBE_API_KEY');
-            $channels = [
-                env('YOUTUBE_CHANNEL_MALAKA'),
-                env('YOUTUBE_CHANNEL_NARASI'),
-            ];
-
-            $allVideos = collect();
-
-            foreach ($channels as $channelId) {
-                if (!$channelId) continue;
-
-                $response = Http::get("https://www.googleapis.com/youtube/v3/search", [
-                    'part' => 'snippet',
-                    'channelId' => $channelId,
-                    'maxResults' => 5,
-                    'order' => 'date',
-                    'type' => 'video',
-                    'key' => $apiKey
-                ]);
-
-                if ($response->successful()) {
-                    $allVideos = $allVideos->merge($response->json()['items']);
-                }
-            }
-
-            return $allVideos->sortByDesc(function ($video) {
-                return $video['snippet']['publishedAt'];
-            })->values()->take(10)->all();
-        });
+        $youtubeVideos = $this->youtubeService->getMixedChannelFeed(10, 5);
 
         $mainVideo = $youtubeVideos[0] ?? null;
-        $sideVideos = !empty($youtubeVideos) ? array_slice($youtubeVideos, 1, 4) : [];
+        $sideVideos = ! empty($youtubeVideos) ? array_slice($youtubeVideos, 1, 4) : [];
 
         return view('pages.home', compact(
             'heroArticle',
@@ -103,6 +79,8 @@ class HomeController extends Controller
 
     public function show(Article $article)
     {
+        abort_if($article->status !== 'published', 404);
+
         $article->increment('views');
 
         $recommendations = Article::where('id', '!=', $article->id)
@@ -144,7 +122,7 @@ class HomeController extends Controller
     {
         $keyword = $request->search;
 
-        if (!$keyword) {
+        if (! $keyword) {
             return redirect()->route('home');
         }
 
@@ -168,16 +146,5 @@ class HomeController extends Controller
             ->withQueryString();
 
         return view('pages.search-result', compact('articles', 'keyword'));
-    }
-
-    private function getArticlesByCategory($slug)
-    {
-        return Article::whereHas('category', function ($q) use ($slug) {
-            $q->where('slug', $slug);
-        })
-            ->published()
-            ->latest('published_at')
-            ->take(5)
-            ->get();
     }
 }

@@ -1,0 +1,108 @@
+Branch: test/regression-suite (rebased on origin/dev @ 3a08b6b)
+Suite: php artisan test --no-ansi (full suite including RegressionSuiteTest)
+Tanggal: 2026-12-20
+PHP: 8.4.15 | Laravel: 13.48.0
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                                                            1.15s
+
+   PASS  Tests\Feature\ArticleOwnershipTest
+  ✓ editor cannot view other authors article in profile area                                                    24.60s
+  ✓ editor cannot open edit form of other authors article                                                        0.15s
+  ✓ editor cannot update other authors article                                                                   0.41s
+  ✓ editor cannot delete other authors article                                                                   0.27s
+  ✓ editor cannot archive other authors article                                                                  0.13s
+  ✓ editor cannot restore other authors article                                                                  0.14s
+  ✓ owner can view edit and update own article                                                                  10.39s
+  ✓ owner archive clears published at like admin                                                                 0.16s
+  ✓ owner can restore and delete own article                                                                     0.32s
+  ✓ admin update preserves original author                                                                       0.24s
+
+   PASS  Tests\Feature\ArticleXssSanitizationTest
+  ✓ public article page does not render raw xss payload                                                          0.62s
+  ✓ admin article page does not render raw xss payload                                                           4.34s
+  ✓ content is sanitized before saving from user article form                                                    0.14s
+  ✓ content is sanitized before saving from admin form                                                           0.09s
+  ✓ safe quill formatting is preserved                                                                           0.25s
+
+   PASS  Tests\Feature\BookmarkTest
+  ✓ guest cannot access bookmark list or toggle bookmark                                                         0.55s
+  ✓ unonboarded user is redirected to onboarding when accessing bookmarks                                        0.15s
+  ✓ authenticated onboarded user can toggle bookmark on published article                                        0.25s
+  ✓ user cannot bookmark a draft or archived article                                                             0.39s
+  ✓ user only sees their own bookmarked published articles and can remove them                                   1.55s
+  ✓ article detail page reflects bookmark button state for authenticated user                                    0.41s
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                3.04s
+
+   PASS  Tests\Feature\PublicArticleAccessTest
+  ✓ published article is accessible and increments views                                                         0.41s
+  ✓ draft article returns 404 and does not increment views                                                       0.11s
+  ✓ archived article returns 404 and does not increment views                                                    0.11s
+  ✓ broken routes are removed                                                                                    0.09s
+  ✓ google callback route does not use guest middleware                                                          0.26s
+
+   PASS  Tests\Feature\QueryAndPaginationTest
+  ✓ category detail page paginates articles and keeps page 2 clean without false empty message                   1.83s
+  ✓ terbaru page paginates recent published articles                                                             0.32s
+  ✓ admin user, category, and tag paginators preserve query string filters                                       4.44s
+  ✓ admin dashboard eager loads blocks for popular articles without N+1 queries                                  1.98s
+  ✓ admin article index eager loads blocks and tags without unused full table query                              0.98s
+  ✓ user article index eager loads blocks and tags without unused full table query                               0.84s
+  ✓ admin and user article show load relations without redundant article lookup or comment N+1                   0.40s
+
+   PASS  Tests\Feature\RegressionSuiteTest
+  ✓ REG-AUTH-01: user baru dapat mendaftar dengan data valid dan diarahkan ke login                             19.57s
+  ✓ REG-AUTH-02: register ditolak saat email sudah terdaftar                                                     0.17s
+  ✓ REG-AUTH-03: login berhasil dengan kredensial valid dan diarahkan ke home                                    0.30s
+  ✓ REG-AUTH-04: login ditolak dengan password salah                                                             0.31s
+  ✓ REG-AUTH-05: logout berhasil dan session dihapus                                                             0.15s
+  ✓ REG-ONB-01: user belum onboarding diarahkan ke onboarding saat akses profil                                  0.18s
+  ✓ REG-ONB-02: user dapat menyelesaikan onboarding dengan role user                                             0.22s
+  ✓ REG-ONB-03: user dapat menyelesaikan onboarding dengan role editor                                           0.12s
+  ✓ REG-COM-01: user login dapat menambahkan komentar pada artikel published                                     0.20s
+  ✓ REG-COM-02: guest tidak dapat menambahkan komentar                                                           0.12s
+  ✓ REG-COM-03: user hanya dapat menghapus komentar miliknya sendiri                                             0.17s
+  ✓ REG-SRC-01: pencarian artikel mengembalikan hasil yang relevan                                               1.03s
+  ✓ REG-SRC-02: pencarian tanpa keyword diarahkan ke halaman home                                                0.08s
+  ✓ REG-ADM-01: non-admin tidak dapat mengakses dashboard admin                                                  0.11s
+  ✓ REG-ADM-02: admin dapat mengakses dashboard                                                                  0.16s
+  ✓ REG-ADM-03: banned user di-logout dan diarahkan ke login saat akses dashboard admin                          0.20s
+
+   PASS  Tests\Feature\RoleEscalationTest
+  ✓ user cannot escalate to admin via profile update                                                             0.41s
+  ✓ editor cannot escalate to admin via profile update                                                           0.09s
+  ✓ user can switch to editor                                                                                    0.11s
+  ✓ editor can switch back to user                                                                               0.09s
+  ✓ admin keeps admin role when updating profile                                                                 0.11s
+  ✓ admin cannot demote self via profile update                                                                  0.11s
+  ✓ user role cannot access article management                                                                   0.13s
+  ✓ editor can access article management                                                                         0.92s
+  ✓ onboarding reader choice is stored as user role                                                              0.09s
+  ✓ onboarding rejects legacy viewer and admin roles                                                             0.11s
+
+   PASS  Tests\Feature\ServiceAndFilterableRefactoringTest
+  ✓ filterable trait filters and sorts article, user, category, and tag uniformly                                0.10s
+  ✓ article form requests validate required fields and allow admin article store and destroy with media cleanup  2.69s
+  ✓ article service archives, restores, and preserves existing media path on update                              0.56s
+  ✓ comment service preserves store update and delete authorization across admin and landing controllers         0.23s
+
+   PASS  Tests\Feature\YouTubeConfigAndPlaceholderTest
+  ✓ MR-ADP-01-A: config services.youtube tersedia dengan semua key yang diperlukan                               0.20s
+  ✓ MR-ADP-01-B: article thumbnail_url fallback saat thumbnail null tidak memakai via.placeholder.com            0.22s
+  ✓ MR-ADP-01-C: article thumbnail_url fallback saat file storage tidak ada tidak memakai via.placeholder.com    0.17s
+  ✓ MR-ADP-01-D: articleblock media_url fallback saat media_path null tidak memakai via.placeholder.com          0.22s
+  ✓ MR-ADP-01-E: articleblock media_url fallback saat file storage tidak ada tidak memakai via.placeholder.com   0.33s
+
+   PASS  Tests\Feature\YoutubeResilienceAndOAuthLogTest
+  ✓ MR-ADP-02-A: YoutubeService dapat di-resolve dari service container                                          0.10s
+  ✓ MR-ADP-02-B: getMixedChannelFeed mengembalikan array kosong saat API key tidak dikonfigurasi                 0.14s
+  ✓ MR-ADP-02-C: getMixedChannelFeed mengembalikan array kosong saat YouTube API mengembalikan error 500         6.99s
+  ✓ MR-ADP-02-D: getMixedChannelFeed tidak menyimpan cache saat semua request API gagal                          0.11s
+  ✓ MR-ADP-02-E: getVideoDetails mengembalikan null saat API key tidak dikonfigurasi                             0.08s
+  ✓ MR-ADP-02-F: getVideoDetails mengembalikan null saat terjadi exception HTTP (timeout simulasi)               0.30s
+  ✓ MR-ADP-02-G: GoogleController callback tidak menampilkan pesan exception mentah saat OAuth gagal             2.61s
+
+  Tests:    77 passed (264 assertions)
+  Duration: 120.25s

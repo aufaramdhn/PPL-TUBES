@@ -10,18 +10,47 @@
                     <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4 leading-tight">{{ $article->title }}
                     </h1>
 
-                    <div class="flex items-center gap-4 text-sm text-gray-600">
-                        <div class="flex items-center gap-2">
-                            <img src="{{ $article->author->avatar_url }}" alt="User Avatar"
-                                class="w-10 h-10 rounded-full object-cover" alt="Author">
-                            <div>
-                                <span class="font-semibold text-gray-900">{{ $article->author->name }}</span>
-                                <span class="text-gray-400 mx-2">|</span>
-                                <span>{{ $article->author->role }}</span>
+                    <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-gray-600">
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <img src="{{ $article->author->avatar_url }}" alt="User Avatar"
+                                    class="w-10 h-10 rounded-full object-cover" alt="Author">
+                                <div>
+                                    <span class="font-semibold text-gray-900">{{ $article->author->name }}</span>
+                                    <span class="text-gray-400 mx-2">|</span>
+                                    <span>{{ $article->author->role }}</span>
+                                </div>
                             </div>
+                            <span class="text-gray-400">•</span>
+                            <span>{{ $article->published_at?->format('d F Y') ?? 'Draft' }}</span>
                         </div>
-                        <span class="text-gray-400">•</span>
-                        <span>{{ $article->published_at?->format('d F Y') ?? 'Draft' }}</span>
+
+                        @if ($article->status === 'published')
+                            @auth
+                                @php
+                                    $isBookmarked = auth()->user()->hasBookmarked($article);
+                                @endphp
+                                <form action="{{ route('profile.bookmark.toggle', $article) }}" method="POST">
+                                    @csrf
+                                    <button type="submit"
+                                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border transition cursor-pointer {{ $isBookmarked ? 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50' }}">
+                                        @if ($isBookmarked)
+                                            <x-ri-bookmark-fill class="w-4 h-4" />
+                                            <span>Tersimpan</span>
+                                        @else
+                                            <x-ri-bookmark-line class="w-4 h-4" />
+                                            <span>Simpan Artikel</span>
+                                        @endif
+                                    </button>
+                                </form>
+                            @else
+                                <a href="{{ route('login') }}"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 transition">
+                                    <x-ri-bookmark-line class="w-4 h-4" />
+                                    <span>Simpan Artikel</span>
+                                </a>
+                            @endauth
+                        @endif
                     </div>
                 </div>
 
@@ -36,7 +65,7 @@
                         @switch($block->type)
                             @case('text')
                                 <div class="mb-4">
-                                    {!! $block->content !!}
+                                    {!! $block->safe_content !!}
                                 </div>
                             @break
 

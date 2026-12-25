@@ -2,52 +2,35 @@
 
 namespace App\Models;
 
+use App\Traits\Filterable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * Model tag artikel berita.
+ */
 class Tag extends Model
 {
-    use HasFactory;
+    use Filterable, HasFactory;
 
     protected $fillable = ['name', 'slug'];
 
-    public function articles()
+    /**
+     * Daftar artikel yang memakai tag ini.
+     *
+     * @return BelongsToMany<Article, $this>
+     */
+    public function articles(): BelongsToMany
     {
         return $this->belongsToMany(Article::class, 'article_tag');
     }
 
-    public function scopeFilter($query, array $filters)
+    /**
+     * {@inheritDoc}
+     */
+    protected function filterSearchColumns(): array
     {
-        $query->when($filters['search'] ?? false, function ($query, $search) {
-            return $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('slug', 'like', '%' . $search . '%');
-            });
-        });
-
-        $query->when($filters['start_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '>=', $date);
-        });
-
-        $query->when($filters['end_date'] ?? false, function ($query, $date) {
-            return $query->whereDate('created_at', '<=', $date);
-        });
-
-        $query->when($filters['sort'] ?? null, function ($query, $sort) {
-            switch ($sort) {
-                case 'nama_asc':
-                    return $query->orderBy('name', 'asc');
-                case 'nama_desc':
-                    return $query->orderBy('name', 'desc');
-                case 'tanggal_desc':
-                case 'latest':
-                    return $query->latest();
-                case 'tanggal_asc':
-                case 'oldest':
-                    return $query->oldest();
-                default:
-                    return $query->oldest();
-            }
-        });
+        return ['name', 'slug'];
     }
 }

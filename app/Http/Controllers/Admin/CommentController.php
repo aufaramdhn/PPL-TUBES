@@ -2,60 +2,48 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Models\Comment;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Comment;
+use App\Models\User;
+use App\Services\CommentService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
+/**
+ * Controller komentar artikel di panel admin yang didelegasikan ke CommentService.
+ */
 class CommentController extends Controller
 {
-    public function store(Request $request, Comment $comment)
-    {
-        $request->validate(
-            [
-                'content' => 'required|string|max:1000',
-                'article_id' => 'required|exists:articles,id',
-            ],
-            [
-                'content.required' => 'Komentar tidak boleh kosong.',
-                'content.max' => 'Komentar maksimal 1000 karakter.',
-            ]
-        );
+    public function __construct(private readonly CommentService $commentService) {}
 
-        Comment::create([
-            'article_id' => $request->article_id,
-            'user_id' => Auth::id(),
-            'content' => $request->content,
-            'status' => 'approved',
-        ]);
+    public function store(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        $this->commentService->createFromRequest($request, $user);
 
         return back()->with('success', 'Komentar berhasil ditambahkan.');
     }
 
-    public function update(Request $request, Comment $comment)
+    public function update(Request $request, Comment $comment): RedirectResponse
     {
-        if (! Auth::user()->is($comment->user)) {
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        if (! $this->commentService->updateFromRequest($request, $user, $comment)) {
             return back()->with('error', 'Anda tidak berhak mengedit komentar ini.');
         }
-
-        $request->validate([
-            'content' => 'required|string|max:1000',
-        ]);
-
-        $comment->update([
-            'content' => $request->content
-        ]);
 
         return back()->with('success', 'Komentar berhasil diperbarui.');
     }
 
-    public function destroy(Comment $comment)
+    public function destroy(Request $request, Comment $comment): RedirectResponse
     {
-        if (Auth::id() != $comment->user_id && Auth::user()->role != 'admin') {
-            abort(403, 'Unauthorized action.');
-        }
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
 
-        $comment->delete();
+        $this->commentService->deleteComment($user, $comment);
 
         return back()->with('success', 'Komentar berhasil dihapus.');
     }

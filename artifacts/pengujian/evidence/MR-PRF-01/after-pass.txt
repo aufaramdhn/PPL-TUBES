@@ -1,0 +1,11 @@
+ Tests\Feature\QueryAndPaginationTest
+  ✓ category detail page paginates articles and keeps page 2 clean without false empty message            1.02s  
+  ✓ terbaru page paginates recent published articles                                                      0.14s  
+  ✓ admin user, category, and tag paginators preserve query string filters                                0.22s  
+  ✓ admin dashboard eager loads blocks for popular articles without N+1 queries                           0.17s  
+  ✓ admin article index eager loads blocks and tags without unused full table query                       0.51s  
+  ✓ user article index eager loads blocks and tags without unused full table query                        0.48s  
+  ✓ admin and user article show load relations without redundant article lookup or comment N+1            0.31s  
+
+  Tests:    7 passed (35 assertions)
+  Duration: 3.29s
